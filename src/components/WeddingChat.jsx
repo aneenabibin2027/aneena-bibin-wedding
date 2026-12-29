@@ -24,6 +24,7 @@ export default function WeddingChat({open, initialTab, onClose}) {
     const q=text.trim().slice(0,280);if(!q)return;
     setMessages(prev=>[...prev,{role:'user',text:q},{role:'bot',text:weddingAnswer(q)}].slice(-40));setQuestion('');
   }
+  const marriage=wedding.events.find(event=>event.id==='wedding');
   const ready=name.trim()&&wish.trim();
   const links=ready?wishLinks({name,message:wish}):null;
   if(!open)return null;
@@ -32,10 +33,11 @@ export default function WeddingChat({open, initialTab, onClose}) {
     <div className="chat-tabs" role="tablist" aria-label="Choose assistant mode"><button role="tab" aria-selected={tab==='chat'} onClick={()=>setTab('chat')}>Ask a question</button><button role="tab" aria-selected={tab==='wish'} onClick={()=>setTab('wish')}>Send a wish</button></div>
     {tab==='chat' ? <>
       <div className="chat-history" ref={history} aria-live="polite" aria-label="Conversation">{messages.map((m,i)=><div key={i} className={'chat-bubble '+m.role}>{m.text}</div>)}</div>
+      <div className="chat-marriage-note"><Icon name="wedding-rings" size={23}/><div><strong>Marriage ceremony</strong><span>{marriage.day}, {marriage.dayNumber} {marriage.month} {marriage.year} · {marriage.time} IST</span><span>{marriage.venue}, {marriage.area}</span></div></div>
       <div className="chat-quick" aria-label="Suggested questions">{faqTopics.map(([label,q])=><button key={label} onClick={()=>ask(q)}>{label}</button>)}</div>
       <form className="chat-form" onSubmit={e=>{e.preventDefault();ask(question)}}><input aria-label="Ask about the wedding invitation" placeholder="Ask about the invitation…" value={question} onChange={e=>setQuestion(e.target.value)} maxLength={280}/><button disabled={!question.trim()} aria-label="Send question" className="send-question"><Icon name="send" size={19}/></button></form><p className="chat-footnote">Answers are limited to the invitation details.</p>
     </> : <div className="wish-pane">
-      <p className="wish-intro">Send a personal blessing to the happy couple.</p>
+      <p className="wish-intro">Send a personal blessing to the happy couple.</p><p className="wish-marriage-line">{marriage.day}, {marriage.dayNumber} {marriage.month} {marriage.year} · {marriage.time} IST</p>
       <form onSubmit={e=>{e.preventDefault();if(ready)setPreview(true)}}>
         <label htmlFor="wish-name">Your name</label><input id="wish-name" value={name} maxLength={80} required placeholder="Your name" onChange={e=>{setName(e.target.value);setPreview(false)}}/>
         <label htmlFor="wish-message">Your message</label><textarea id="wish-message" required rows={4} maxLength={600} placeholder="Write your wedding wishes…" value={wish} onChange={e=>{setWish(e.target.value);setPreview(false)}}/>

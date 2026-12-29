@@ -7,7 +7,9 @@ import EventDate from './components/EventDate.jsx';
 import RomanticFeedback from './components/RomanticFeedback.jsx';
 import WeddingChat from './components/WeddingChat.jsx';
 import { galleries } from './photos.js';
-import { eventPhase, mapsLink, calendarText } from './time.js';
+import { visibleEvents, mapsLink, calendarText } from './time.js';
+import CountdownStrip, { ABMark } from './components/CountdownStrip.jsx';
+import GuidedTour, { tourWasSeen, rememberTour } from './components/GuidedTour.jsx';
 import { Icon } from './components/Icon.jsx';
 import Gallery from './components/Gallery.jsx';
 import '@fontsource/cormorant-garamond/400.css';
@@ -20,39 +22,32 @@ import '@fontsource/great-vibes/400.css';
 
 const couple = data.bride + ' & ' + data.groom;
 const base = import.meta.env.BASE_URL;
+const publicEvents = visibleEvents(data.events, display.showMarriageDetails);
+const betrothal = data.events[0];
+const coverDate = publicEvents.map(event=>event.dayNumber+' '+event.month+' '+event.year).join(' · ');
+const publicGalleries = display.showMarriageDetails ? galleries : galleries.filter(g=>g.id==='save-the-date'||g.id==='betrothal');
 const original = base + 'original-invitation.webp';
 const hero = !display.hidePhotos ? (galleries[0].photos.find(photo=>!photo.sample)||galleries[0].photos[0])?.url : null;
 const heroIsSample = !galleries[0].photos.some(photo=>!photo.sample);
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Ornament() { return <div className="ornament" aria-hidden="true"><span/><Icon name="heart" size={15}/><span/></div>; }
-function MapButton({query,url,label='Open in Maps'}) { return <a className="outline-button" href={mapsLink(query,url)} target="_blank" rel="noopener noreferrer"><Icon name="map-heart" size={21}/>{label}</a>; }
+function MapButton({query,url,label='Open in Maps'}) { return <a className="outline-button" href={mapsLink(query,url)} target="_blank" rel="noopener noreferrer"><Icon name="pin-heart" size={21}/>{label}</a>; }
 function downloadCalendar(event) {
   const blob = new Blob([calendarText(event,couple)], {type:'text/calendar;charset=utf-8'});
   const url = URL.createObjectURL(blob), a=document.createElement('a');
   a.href=url; a.download=event.id+'-aneena-bibin.ics'; document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function Countdown() {
-  const [now,setNow] = useState(()=>new Date());
-  useEffect(()=>{const id=setInterval(()=>setNow(new Date()),1000);return ()=>clearInterval(id);},[]);
-  const {event,married,values}=eventPhase(now,data.events);
-  return <section id="countdown" data-page-title="Countdown" className="countdown section-pad book-page reveal"><div className="page-paper">
-    <div className="section-heading"><p className="eyebrow">{married?'Our forever has begun':'Every moment brings us closer'}</p><h2>{married?'Together for a lifetime':event.id==='betrothal'?'Until our betrothal':'Until our wedding'}</h2><Ornament/></div>
-    <div className={'counter '+(married?'married':'')}>{Object.entries(values).map(([label,value])=><div className="counter-cell" key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div>
-    {married ? <p className="small-copy">Our journey began on 17 January 2027.</p> : <><p className="small-copy">{event.day}, {event.dayNumber} {event.month} {event.year} · {event.time} IST</p><button className="rose-button" onClick={()=>downloadCalendar(event)}><Icon name="calendar-bell" size={21}/>Set event reminder</button><p className="helper">Opens a calendar event with a reminder one hour before.</p></>}
-  </div></section>;
-}
 function EventCard({event}) {
   const betrothal=event.id==='betrothal';
   return <article className={`event-card ceremony-card reveal ${betrothal?'ceremony-promise':'ceremony-chapel'}`}>
-    <header className="ceremony-header"><h3>{event.title}</h3></header>
-    <EventDate event={event}/>
+    <header className="ceremony-header">{betrothal&&<p className="eyebrow primary-ceremony"><Icon name="heart" size={15}/> Our special day</p>}<h3>{event.title}</h3></header>
+    <div className="ceremony-date-panel"><EventDate event={event}/><div className="event-time"><Icon name="clock" size={21}/><span>{event.time} <small>IST</small></span></div></div>
     <div className="event-content">
-      <div className="event-time"><Icon name="clock" size={20}/><span>{event.time} <small>IST</small></span></div>
       <div className="venue"><div className="venue-icon"><Icon name="church" size={24}/></div><div><h4>{event.venue}</h4>{event.area&&<p>{event.area}</p>}</div></div>
-      <div className="event-buttons"><MapButton query={event.mapQuery} url={event.mapUrl}/><button className="outline-button" title="Calendar event with a one-hour reminder" onClick={()=>downloadCalendar(event)}><Icon name="calendar-heart" size={21}/>Add to calendar</button></div>
-      {event.reception&&<div className="reception"><div className="reception-heading"><div className="venue-icon"><Icon name="reception" size={23}/></div><div><p className="eyebrow">Reception</p><h4>{event.reception}</h4><p>{event.receptionArea}</p></div></div><MapButton query={event.receptionMapQuery} url={event.receptionMapUrl}/></div>}
+      <div className="event-buttons"><MapButton query={event.mapQuery} url={event.mapUrl}/><button className="outline-button" title="Calendar event with a one-hour reminder" onClick={()=>downloadCalendar(event)}><Icon name="calendar-plus" size={21}/>Add to calendar</button></div>
+      {event.reception&&<div className="reception"><div className="reception-heading"><div className="venue-icon"><Icon name="church" size={24}/></div><div><p className="eyebrow">Reception</p><h4>{event.reception}</h4><p>{event.receptionArea}</p></div></div><MapButton query={event.receptionMapQuery} url={event.receptionMapUrl}/></div>}
     </div>
   </article>;
 }
@@ -79,18 +74,19 @@ function HeartRain() {
   if(!display.heartRain)return null;
   return <div className="heart-rain" aria-hidden="true">{Array.from({length:26},(_,i)=><span key={i} style={{'--x':((i*37+13)%100)+'%','--delay':-(i*1.43)%13+'s','--duration':(8+(i%7)*1.1)+'s','--size':(12+(i*7)%23)+'px','--drift':((i%2?1:-1)*(18+i%6*8))+'px',color:i%3===0?'#fffdf8':i%3===1?'#d97e9d':'#f7b9ca'}}>♥</span>)}</div>;
 }
-function Opening({onOpen}) {
+function Opening({onOpen,playing,onMusic}) {
   return <div className="storybook-opening">
     <HeartRain/>
     <div className="cover-spread">
       <div className="cover-art"><img src={illustration} alt="Storybook illustration of a bride and groom dancing amid pink roses"/><div className="art-glow" aria-hidden="true"/><div className="art-border"/><span className="art-caption">A beautiful beginning</span></div>
       <div className="opening-card"><div className="cover-frame">
-        <div className="monogram"><span>A</span><Icon name="heart" size={15}/><span>B</span></div>
+        <ABMark/>
         <p className="eyebrow">Together with our families</p>
         <p className="invite-prelude">You are cordially invited</p>
         <div className="cover-names"><Name value={data.bride}/><i>&</i><Name value={data.groom}/></div>
-        <Ornament/><p className="cover-date">9 & 17 January 2027</p><p className="cover-place">Thrissur, Kerala</p>
-        <button className="rose-button" onClick={onOpen}><Icon name="mail" size={20}/>Open invitation</button><span className="helper">Open with music</span>
+        <Ornament/><p className="cover-date">{coverDate}</p><p className="cover-place">{betrothal.day} · {betrothal.time} IST · Thrissur, Kerala</p>
+        <button className="rose-button" onClick={onOpen}><Icon name="mail" size={20}/>Open invitation</button>
+        <button className="cover-music" onClick={onMusic}><Icon name={playing?'music':'mute'} size={18}/>{playing?'Music is playing · Pause':'Tap to play music'}</button>
       </div></div>
     </div>
   </div>;
@@ -138,6 +134,10 @@ export default function App() {
   const [shared,setShared]=useState('');
   const [chatOpen,setChatOpen]=useState(false);
   const [chatMode,setChatMode]=useState('chat');
+  const [tourActive,setTourActive]=useState(false);
+  const [docked,setDocked]=useState(false);
+  const manuallyPaused=useRef(false);
+  const heroClock=useRef(null);
   const audio=useRef(null), start=useRef(null);
   const navigatePhoto=delta=>setSelection(prev=>prev?{...prev,index:(prev.index+delta+prev.gallery.photos.length)%prev.gallery.photos.length}:null);
   function play() {
@@ -145,8 +145,21 @@ export default function App() {
     el.volume=data.audioVolume;
     el.play().then(()=>{setPlaying(true);setAudioError('')}).catch(()=>{setPlaying(false);setAudioError('Music could not start. Tap the music button to try again.')});
   }
-  const openInvite=()=>{setOpened(true);play();window.scrollTo(0,0);setTimeout(()=>start.current?.focus({preventScroll:true}),100);};
-  const toggleMusic=()=>{if(!audio.current)return;if(audio.current.paused)play();else audio.current.pause();};
+  // Browsers may block audible autoplay. Try on the opening cover and unlock
+  // on the visitor's first gesture, unless they deliberately paused the music.
+  useEffect(()=>{play();const unlock=e=>{if(e.target?.closest?.('.cover-music')||manuallyPaused.current)return;if(audio.current?.paused)play()};window.addEventListener('pointerdown',unlock,{once:true});return()=>window.removeEventListener('pointerdown',unlock)},[]);
+  const openInvite=()=>{setOpened(true);if(!manuallyPaused.current&&audio.current?.paused)play();window.scrollTo(0,0);setTourActive(display.guidedTour&&!tourWasSeen());setTimeout(()=>start.current?.focus({preventScroll:true}),100);};
+  const toggleMusic=()=>{if(!audio.current)return;if(audio.current.paused){manuallyPaused.current=false;play()}else{manuallyPaused.current=true;audio.current.pause()}};
+  const finishTour=()=>{setTourActive(false);rememberTour()};
+  const openChat=(mode='chat')=>{setChatMode(mode);setChatOpen(true)};
+  useEffect(()=>{
+    if(!opened)return;
+    let raf=0;
+    const update=()=>{raf=0;const clock=heroClock.current;const nav=document.querySelector('.nav');if(clock&&nav)setDocked(clock.getBoundingClientRect().bottom<=nav.getBoundingClientRect().bottom+15)};
+    const handle=()=>{if(!raf)raf=requestAnimationFrame(update)};
+    update();window.addEventListener('scroll',handle,{passive:true});window.addEventListener('resize',handle);
+    return()=>{window.removeEventListener('scroll',handle);window.removeEventListener('resize',handle);cancelAnimationFrame(raf)};
+  },[opened]);
   useEffect(()=>{
     if(!opened)return;
     document.documentElement.classList.toggle('book-reading',display.bookMode);
@@ -165,21 +178,32 @@ export default function App() {
   }
   return <>
     <RomanticFeedback/>
-    <audio ref={audio} src={base+data.music} loop preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);if(opened)setAudioError('The music file is unavailable.')}}/>
-    {!opened ? <Opening onOpen={openInvite}/> : <div className={'site-content '+(display.bookMode?'storybook':'')}>
-      <header className="nav"><a className="wordmark" href="#home">A <Icon name="heart" size={12}/> B</a><nav aria-label="Invitation sections"><a href="#events">Events</a><a href="#countdown">Countdown</a>{!display.hidePhotos&&<a href="#memories">Memories</a>}<a href="#love">Love</a></nav><button className="nav-share" onClick={share} aria-label="Share invitation"><Icon name="share" size={19}/></button></header>
+    <audio ref={audio} src={base+data.music} loop autoPlay preload="auto" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);if(opened)setAudioError('The music file is unavailable.')}}/>
+    {!opened ? <Opening onOpen={openInvite} playing={playing} onMusic={toggleMusic}/> : <div className={'site-content cinematic-story '+(display.bookMode?'storybook':'')+(display.showPencilArt?' pencil-art-on':'')}>
+      <header className="nav"><a className="wordmark" href="#names" aria-label="Aneena and Bibin — first page"><ABMark/></a><nav aria-label="Invitation sections"><a href="#events">Events</a>{!display.hidePhotos&&<a href="#memories">Memories</a>}<a href="#love">Love</a><button className="tour-nav" onClick={()=>{setTourActive(true);document.getElementById('names')?.scrollIntoView({behavior:reducedMotion()?'instant':'smooth'})}}>Tour</button></nav><button className="nav-share" onClick={share} aria-label="Share invitation"><Icon name="share" size={19}/></button></header>
+      <div className={'countdown-dock '+(docked?'dock-visible':'')} aria-hidden={!docked}><CountdownStrip compact/></div>
       <main id="home" ref={start} tabIndex="-1">
-        <section id="names" data-page-title="Aneena & Bibin" className={'hero book-page '+(!hero?'hero-centered':'')}><div className="hero-content page-paper"><p className="eyebrow">Together with our families</p><h1><Name value={data.bride}/><i>&</i><Name value={data.groom}/></h1><Ornament/><p className="hero-invite">We invite you to witness the beginning of our forever.</p><div className="story-dates">{data.events.map(e=><div key={e.id}><strong>{e.dayNumber}</strong><span>{e.month} {e.year}</span><small>{e.id==='betrothal'?'Betrothal':'Marriage'}</small></div>)}</div><a className="rose-button" href="#scripture">Begin our story <Icon name="down" size={17}/></a></div>{hero&&<div className="hero-photo"><img src={hero} alt="Wedding photograph"/><div className="hero-photo-frame"/><span className="photo-caption">{heroIsSample?'Illustrative wedding photo':'Love, faith & forever'}</span></div>}</section>
-        <section id="scripture" data-page-title="Matthew 19:6" className="scripture book-page reveal"><div className="page-paper scripture-paper"><div className="scripture-cross" aria-hidden="true">✝</div><Ornament/><blockquote>“{data.verse}”</blockquote><cite>{data.verseRef}</cite></div></section>
-        <section id="family" data-page-title="Our families" className="family section-pad book-page reveal"><div className="page-paper"><div className="section-heading"><p className="eyebrow">With our families' blessings</p><h2>Two families, one promise</h2><Ornament/></div><div className="family-grid"><div><h3><Name value={data.bride}/></h3><p className="family-role">Daughter of</p><strong>{data.brideParents}</strong><p>{data.brideAddress}</p></div><span className="family-heart"><Icon name="heart" size={24}/></span><div><h3><Name value={data.groom}/></h3><p className="family-role">Son of</p><strong>{data.groomParents}</strong><p>{data.groomAddress}</p></div></div><p className="family-invitation">We cordially invite your presence and prayers, together with your family, to grace these joyful occasions.</p></div></section>
-        <section id="events" data-page-title="Our special days" className="events section-pad book-page reveal"><div className="page-paper"><div className="section-heading"><p className="eyebrow">Save the dates</p><h2>Our special days</h2><Ornament/></div><div className="events-grid">{data.events.map(event=><EventCard key={event.id} event={event}/>)}</div></div></section>
-        <Countdown/>
-        {!display.hidePhotos&&<section id="memories" data-page-title="Our memories" className="memories section-pad book-page reveal"><div className="page-paper"><div className="section-heading"><p className="eyebrow">Moments to cherish</p><h2>Our memories</h2><Ornament/><p>Little moments that become a lifetime of memories.</p></div><div className="galleries">{galleries.map(g=><Gallery key={g.id} gallery={g} interval={data.galleryInterval} onOpen={(gallery,index)=>setSelection({gallery,index})}/>)}</div></div></section>}
+        <section id="names" data-page-title="Aneena & Bibin" className={'hero book-page '+(!hero?'hero-centered':'')}>
+          <div className="chapter-art" data-art="faith" aria-hidden="true"/>
+          <div className="hero-content page-paper">
+            <p className="eyebrow">Together with our families</p>
+            <h1><Name value={data.bride}/><i>&</i><Name value={data.groom}/></h1>
+            <Ornament/>
+            <div ref={heroClock} className="hero-clock-anchor"><CountdownStrip/></div>
+            <div className="hero-verse"><Icon name="heart" size={18}/><blockquote>“{data.verse}”</blockquote><cite>{data.verseRef}</cite></div>
+            <div className="story-dates">{publicEvents.map(e=><div key={e.id} className={e.id==='betrothal'?'featured-date':''}><strong>{e.dayNumber}</strong><span>{e.month} {e.year}</span><small>{e.id==='betrothal'?'Betrothal':'Marriage'} · {e.time}</small></div>)}</div>
+            <a className="rose-button" href="#family">Begin our story <Icon name="down" size={17}/></a>
+          </div>{hero&&<div className="hero-photo"><img src={hero} alt="Wedding photograph"/><div className="hero-photo-frame"/><span className="photo-caption">{heroIsSample?'Illustrative wedding photo':'Love, faith & forever'}</span></div>}
+        </section>
+        <section id="family" data-page-title="Our families" className="family section-pad book-page reveal"><div className="chapter-art" data-art="family" aria-hidden="true"/><div className="page-paper"><div className="section-heading"><p className="eyebrow">With our families' blessings</p><h2>Two families, one promise</h2><Ornament/></div><div className="family-grid"><div><h3><Name value={data.bride}/></h3><p className="family-role">Daughter of</p><strong>{data.brideParents}</strong><p>{data.brideAddress}</p></div><span className="family-heart"><Icon name="heart" size={24}/></span><div><h3><Name value={data.groom}/></h3><p className="family-role">Son of</p><strong>{data.groomParents}</strong><p>{data.groomAddress}</p></div></div><p className="family-invitation">We cordially invite your presence and prayers, together with your family, to grace these joyful occasions.</p></div></section>
+        <section id="events" data-page-title="Our special days" className="events section-pad book-page reveal"><div className="chapter-art" data-art="betrothal" aria-hidden="true"/><div className="page-paper"><div className="section-heading"><p className="eyebrow">{display.showMarriageDetails?'Save the dates':'Save the date'}</p><h2>Our special days</h2><Ornament/></div><div className={'events-grid '+(publicEvents.length===1?'single-event':'')}>{publicEvents.map(event=><EventCard key={event.id} event={event}/>)}</div></div></section>
+        {!display.hidePhotos&&<section id="memories" data-page-title="Our memories" className="memories section-pad book-page reveal"><div className="chapter-art" data-art="memories" aria-hidden="true"/><div className="page-paper"><div className="section-heading"><p className="eyebrow">Moments to cherish</p><h2>Our memories</h2><Ornament/><p>Little moments that become a lifetime of memories.</p></div><div className="galleries">{publicGalleries.map(g=><Gallery key={g.id} gallery={g} interval={data.galleryInterval} onOpen={(gallery,index)=>setSelection({gallery,index})}/>)}</div></div></section>}
         <Love Ornament={Ornament}/>
-        <section id="contact" data-page-title="With gratitude" className="closing section-pad book-page reveal"><div className="page-paper"><div className="section-heading"><p className="eyebrow">We can't wait to celebrate with you</p><h2 className="closing-names"><Name value={data.bride}/> &amp; <Name value={data.groom}/></h2><Ornament/></div><p>Sharing the happiness: {data.sharing}</p><div className="contact-links">{[...new Set(data.phones)].map(phone=><a key={phone} className="outline-button" href={'tel:'+phone}><Icon name="phone" size={17}/>{phone.replace(/^\+91/,'')}</a>)}<a className="outline-button" href={'mailto:'+data.email}><Icon name="mail" size={17}/>{data.email}</a></div><div className="closing-actions"><button className="rose-button" onClick={()=>{setChatMode('wish');setChatOpen(true)}}><Icon name="chat" size={17}/>Send a wedding wish</button>{!display.hidePhotos&&display.showOriginalCard&&<button className="outline-button" onClick={()=>setSelection({gallery:{title:'Original invitation',photos:[{url:original,alt:'Original wedding invitation card'}]},index:0})}>View original card</button>}<button className="outline-button" onClick={share}><Icon name="share" size={17}/>Share invitation</button></div><p role="status" className="helper">{shared}</p></div></section>
+        <section id="contact" data-page-title="With gratitude" className="closing section-pad book-page reveal"><div className="chapter-art" data-art="wishes" aria-hidden="true"/><div className="page-paper"><div className="section-heading"><p className="eyebrow">We can't wait to celebrate with you</p><h2 className="closing-names"><Name value={data.bride}/> &amp; <Name value={data.groom}/></h2><Ornament/></div><p>Sharing the happiness: {data.sharing}</p><div className="contact-links">{[...new Set(data.phones)].map(phone=><a key={phone} className="outline-button" href={'tel:'+phone}><Icon name="phone" size={17}/>{phone.replace(/^\+91/,'')}</a>)}<a className="outline-button" href={'mailto:'+data.email}><Icon name="mail" size={17}/>{data.email}</a></div><div className="closing-actions"><button className="rose-button" onClick={()=>openChat('chat')}><Icon name="chat" size={17}/>Ask &amp; wish</button><button className="outline-button" onClick={()=>openChat('wish')}><Icon name="mail" size={17}/>Send a wedding wish</button>{!display.hidePhotos&&display.showMarriageDetails&&display.showOriginalCard&&<button className="outline-button" onClick={()=>setSelection({gallery:{title:'Original invitation',photos:[{url:original,alt:'Original wedding invitation card'}]},index:0})}>View original card</button>}<button className="outline-button" onClick={share}><Icon name="share" size={17}/>Share invitation</button></div><p role="status" className="helper">{shared}</p></div></section>
       </main>
       <footer>Made with love for Aneena & Bibin · January 2027</footer>
       <BookChrome onChat={()=>{if(!chatOpen)setChatMode('chat');setChatOpen(v=>!v)}} chatOpen={chatOpen} playing={playing} onMusic={toggleMusic}/>{audioError&&<div className="audio-notice" role="status">{audioError}</div>}
+      <GuidedTour hidePhotos={display.hidePhotos} active={tourActive&&!chatOpen} onClose={finishTour} onChat={()=>openChat()}/>
       <WeddingChat open={chatOpen} initialTab={chatMode} onClose={()=>setChatOpen(false)}/>
       <Lightbox selection={selection} onClose={()=>setSelection(null)} onChange={navigatePhoto}/>
     </div>}

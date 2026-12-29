@@ -39,3 +39,15 @@ export function calendarText(event, couple, now = Date.now()) {
     'DESCRIPTION:' + escapeICS('Join us in celebrating! ' + (event.reception ? 'Reception: ' + event.reception + ', ' + event.receptionArea : '')),
     'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Wedding invitation reminder','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
 }
+
+// Public date cards are independent of the two-stage event clock.
+export function visibleEvents(events, showMarriageDetails = false) {
+  return showMarriageDetails ? events : events.filter(event => event.id === 'betrothal');
+}
+export function cinematicPhase(now, events) {
+  const phase = eventPhase(now, events);
+  if (phase.married) return {...phase, title: 'Our forever has begun'};
+  const { Years, Months, ...rest } = elapsed(now, phase.event.date);
+  return {...phase, title: phase.event.id === 'betrothal' ? 'Until our betrothal' : 'Until our wedding',
+    values: { Months: Years * 12 + Months, ...rest }};
+}

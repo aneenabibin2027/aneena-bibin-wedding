@@ -1,0 +1,185 @@
+/* V3: a rose-gold cinematic clock and illustrated invitation journey. */
+:root{--clock-ink:#814359;--clock-gold:#a57942;--nav-height:66px;--dock-height:78px}
+html.book-reading{scroll-padding-top:calc(var(--nav-height) + var(--dock-height) + 5px)}
+/* A wide landscape storybook cover on every device. */
+.storybook-opening{padding:clamp(12px,2.1vw,34px);background:radial-gradient(ellipse at 15% 12%,#f5ccd8,transparent 58%),radial-gradient(ellipse at 88% 83%,#f4d2db,transparent 55%),#fff8f1}
+.storybook-opening .cover-spread{max-width:790px;display:grid;grid-template-columns:1fr;border-radius:14px;box-shadow:0 20px 65px #7d435631}
+.storybook-opening .cover-art{min-height:0;aspect-ratio:2.15;max-height:350px}
+.storybook-opening .cover-art img{object-position:center 5%}
+.storybook-opening .art-glow{background:radial-gradient(ellipse at 22% 25%,#fff9d05e,transparent 42%),linear-gradient(0deg,#61374b55,transparent 43%)}
+.storybook-opening .opening-card{padding:12px 15px 15px;background:linear-gradient(150deg,#fffbf4,#f8e4e7)}
+.storybook-opening .cover-frame{min-height:0;border-radius:72px 72px 6px 6px;padding:14px 20px 12px;gap:3px}
+.storybook-opening .cover-names{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;font-size:clamp(3rem,7.4vw,5.6rem);line-height:1;margin:4px 0 0}
+.storybook-opening .cover-names i{font-size:2.3rem}
+.storybook-opening .cover-frame .ornament{margin:7px auto}
+.storybook-opening .cover-place{margin:0 0 9px;font-size:.82rem}
+.storybook-opening .cover-date{font-family:var(--heading);font-size:clamp(1.7rem,3.8vw,2.5rem);font-weight:600;line-height:1.05;color:#8c435a}
+.cover-music{display:flex;align-items:center;gap:6px;justify-content:center;padding:6px 10px;border:0;background:transparent;color:#936174;font-size:.78rem}
+.storybook-opening .art-caption{bottom:18px}
+/* Distinct original AB seal, angular interlocking letterforms & heart. */
+.ab-mark{display:inline-grid;place-items:center;width:76px;height:76px;position:relative;isolation:isolate;flex:none;color:#8e5061;vertical-align:middle}
+.ab-orbit{position:absolute;inset:9%;border:1px solid #bd9257;border-radius:25%;transform:rotate(45deg);box-shadow:inset 0 0 8px #e6b6bc88,0 0 0 3px #f4dec475;background:linear-gradient(145deg,#fff9f0,#f8dce4)}
+.ab-orbit::before{content:'';position:absolute;inset:5px;border:1px solid #d7b37b80;border-radius:21%}
+.ab-letter{font-family:var(--heading);font-weight:600;line-height:1;position:absolute;font-size:2.75rem;letter-spacing:-.14em;text-shadow:0 1px #fff9f1}
+.ab-a{transform:skewX(-9deg);left:9%;top:16%;color:#8d4760;z-index:1}
+.ab-b{right:15%;bottom:13%;color:#ad7b48;z-index:2}
+.ab-heart{position:absolute;bottom:2%;left:42%;color:#b96e85;z-index:3;font-size:.83rem;animation:seal-heart 2.5s ease-in-out infinite}
+.ab-star{position:absolute;right:0;top:6%;font-size:.85rem;color:#bd965d;animation:date-sparkle 3s ease-in-out infinite}
+@keyframes seal-heart{0%,100%{transform:scale(.8)}48%{transform:scale(1.18)}}
+.storybook-opening .ab-mark{width:56px;height:56px}
+.storybook-opening .ab-mark .ab-letter{font-size:2.05rem}
+.cinematic-story .nav{height:var(--nav-height);padding:0 clamp(13px,5vw,80px);z-index:43}
+.cinematic-story .wordmark{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.wordmark .ab-mark{width:43px;height:43px}
+.wordmark .ab-letter{font-size:1.58rem}
+.wordmark .ab-heart{font-size:.53rem}
+.wordmark .ab-star{font-size:.6rem}
+.tour-nav{font:inherit;color:inherit;border:0;background:transparent;padding:0}
+.tour-nav:hover{color:var(--rose-dark)}
+/* The first chapter holds the large clock. It docks under the navigation once
+   the large clock scrolls away, remaining visible during every later chapter. */
+.hero-clock-anchor{width:100%;max-width:680px;margin:6px auto 0}
+.cinematic-clock{position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;gap:clamp(8px,3vw,28px);color:var(--clock-ink);background:radial-gradient(ellipse at 9% 25%,#f8dbe3,transparent 55%),linear-gradient(145deg,#fffbf4,#f9e9e7);border:1px solid #d0ab7b;border-radius:12px;box-shadow:0 10px 30px #86516516,0 0 0 4px #e9cbad41;overflow:hidden}
+.cinematic-clock::before{position:absolute;content:'';inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,#fff5d994 45%,#ffffffb0 50%,transparent 65%);transform:translateX(-125%);animation:clock-shine 8s ease-in-out infinite}
+@keyframes clock-shine{0%,51%{transform:translateX(-125%)}80%,100%{transform:translateX(125%)}}
+.clock-expanded{padding:24px 22px;min-height:124px}
+.clock-expanded .ab-mark{width:96px;height:96px}
+.clock-expanded .ab-letter{font-size:3.45rem}
+.clock-body{display:flex;flex-direction:column;align-items:center;min-width:0;flex:1}
+.clock-title{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#885264;line-height:1.35;margin-bottom:8px;white-space:normal;text-align:center}
+.clock-title svg{color:#b98b55}
+.clock-digits{display:flex;justify-content:center;align-items:stretch;gap:0;width:100%;max-width:100%;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";line-height:1}
+.clock-unit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;flex:1;padding:0 5px;gap:6px}
+.clock-unit:not(:last-child)::after{content:':';position:absolute;right:-.13em;top:0;color:#c39b62;font-family:var(--heading);font-size:clamp(1.1rem,3vw,2.1rem);font-weight:500}
+.clock-unit strong{font-family:'Manrope',sans-serif;font-size:clamp(1.6rem,4vw,2.9rem);letter-spacing:.075em;font-weight:600;line-height:1.1;text-shadow:0 1px 0 #fff5ef;white-space:nowrap}
+.clock-unit small{font-size:clamp(.48rem,1vw,.66rem);font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#936b72;white-space:nowrap}
+.clock-sparkle{position:absolute;right:10px;top:6px;color:#b98b4c;animation:date-sparkle 3.4s ease-in-out infinite}
+.clock-forever{border-color:#c79b46;background:radial-gradient(ellipse at 14% 40%,#fae4ae,transparent 56%),linear-gradient(135deg,#fffaf1,#f9ecd5);color:#966737;box-shadow:0 0 0 4px #e9c78545,0 7px 21px #b086482a}
+.clock-forever .clock-unit strong{color:#986a31}
+.clock-forever .clock-title,.clock-forever .clock-unit small{color:#896439}
+.countdown-dock{position:fixed;top:var(--nav-height);left:0;right:0;z-index:42;display:flex;justify-content:center;padding:6px 12px;background:#fff9f6ed;border-bottom:1px solid #e5c6a4;box-shadow:0 5px 14px #7744500c;backdrop-filter:blur(12px);opacity:0;visibility:hidden;transform:translateY(-7px);transition:opacity .22s,transform .25s,visibility .25s;pointer-events:none}
+.countdown-dock.dock-visible{opacity:1;visibility:visible;transform:none}
+.clock-compact{max-width:655px;width:100%;border-radius:7px;padding:4px 18px;min-height:65px;box-shadow:none;gap:14px}
+.clock-compact .ab-mark{width:49px;height:49px}
+.clock-compact .ab-letter{font-size:1.75rem}
+.clock-compact .ab-heart{font-size:.55rem}
+.clock-compact .clock-title{font-size:.62rem;letter-spacing:.13em;margin-bottom:3px}
+.clock-compact .clock-title svg{width:12px;height:12px}
+.clock-compact .clock-unit strong{font-size:clamp(1.2rem,3vw,1.85rem);letter-spacing:.04em}
+.clock-compact .clock-unit small{font-size:.53rem;letter-spacing:.04em}
+.clock-compact .clock-unit{gap:2px}
+.clock-compact .clock-unit:not(:last-child)::after{font-size:1.25rem}
+.cinematic-story .book-rail{top:calc(var(--nav-height) + var(--dock-height) + 12px)}
+/* First page: names, live timer, scripture and featured date in a single chapter. */
+.cinematic-story .hero.book-page{min-height:calc(100svh - var(--nav-height));padding-top:clamp(26px,4vw,52px);padding-bottom:clamp(58px,7vw,85px)}
+.cinematic-story .hero-centered .hero-content{max-width:790px;padding:4px 0!important}
+.cinematic-story .hero h1{flex-direction:row;align-items:baseline;justify-content:center;gap:13px;font-size:clamp(4rem,9vw,7.7rem);margin:12px 0 0;line-height:.95}
+.cinematic-story .hero h1 i{font-size:clamp(2rem,4vw,3.3rem);margin:0}
+.cinematic-story .hero .ornament{margin:12px auto}
+.hero-verse{position:relative;margin:23px auto 0;max-width:660px;padding:0 10px;text-align:center;color:#91596b}
+.hero-verse>svg{color:#b98d59;margin-bottom:6px}
+.hero-verse blockquote{font-family:var(--heading);font-size:clamp(1.4rem,3vw,2.05rem);font-style:italic;line-height:1.31;margin:0 auto 8px;color:#744b59}
+.hero-verse cite{font-size:.74rem;font-style:normal;letter-spacing:.12em;color:#926576;font-weight:600}
+.cinematic-story .story-dates{margin:18px auto 20px;gap:12px}
+.cinematic-story .story-dates>div{min-width:145px;border-radius:9px;padding:9px 15px}
+.cinematic-story .story-dates .featured-date{border:1px solid #cdab77;background:linear-gradient(140deg,#fff7e5,#f9dce4);box-shadow:0 0 0 3px #edcfa23f}
+.cinematic-story .story-dates .featured-date strong{color:#8c3f57;font-size:3.15rem}
+.cinematic-story .story-dates small{font-size:.68rem;text-transform:none;letter-spacing:.04em}
+/* Tailored art appears as a subtle pencil shadow, independent of folder photos. */
+.chapter-art{display:none}
+.pencil-art-on .chapter-art{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background-position:right bottom;background-size:cover;background-repeat:no-repeat;mix-blend-mode:multiply;opacity:.27;mask-image:linear-gradient(120deg,transparent 0%,#0005 30%,#000 88%)}
+.pencil-art-on .chapter-art[data-art="faith"]{background-image:url('./assets/art/pencil-faith.webp')}
+.pencil-art-on .chapter-art[data-art="family"]{background-image:url('./assets/art/pencil-family.webp')}
+.pencil-art-on .chapter-art[data-art="betrothal"]{background-image:url('./assets/art/pencil-betrothal.webp')}
+.pencil-art-on .chapter-art[data-art="memories"]{background-image:url('./assets/art/pencil-memories.webp')}
+.pencil-art-on .chapter-art[data-art="love"]{background-image:url('./assets/art/pencil-love.webp')}
+.pencil-art-on .chapter-art[data-art="wishes"]{background-image:url('./assets/art/pencil-wishes.webp')}
+.cinematic-story .book-page{isolation:isolate;position:relative}
+.cinematic-story .page-paper{position:relative;z-index:1}
+.cinematic-story .section-heading{position:relative}
+.cinematic-story .section-heading::after{content:'♥';position:absolute;right:12%;top:12%;font-size:1rem;color:#cc8da267;animation:seal-heart 3.5s ease-in-out infinite;pointer-events:none}
+.cinematic-story .family-grid>div:not(.family-heart){background:#fffaf6b7;border-radius:12px;padding:18px}
+.cinematic-story .events .single-event{display:grid;grid-template-columns:1fr;max-width:860px}
+.cinematic-story .events .ceremony-promise{border:1.5px solid #bd9255;box-shadow:0 0 0 5px #e8c79945,0 14px 37px #9b5f6c22;background:linear-gradient(140deg,#fffaf3,#fae6e9)}
+.primary-ceremony{display:flex;gap:6px;align-items:center;justify-content:center;color:#9b546d;margin-bottom:7px!important}
+.ceremony-date-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.ceremony-promise .ceremony-date-panel .event-date-showcase{min-height:236px}
+.ceremony-promise .promise-ring{top:19px;width:201px;height:201px;box-shadow:0 0 0 5px #f6dfb052,inset 0 0 0 3px #fff4da,0 5px 14px #a9754d25}
+.ceremony-promise .promise-ring.inner-ring{top:26px;width:187px;height:187px;box-shadow:none}
+.ceremony-promise .date-number{font-size:6.2rem}
+.ceremony-date-panel .event-time{font-size:1.04rem;padding:8px 17px;border-color:#dcb78a;background:linear-gradient(140deg,#fff4df,#f8dce2);color:#8a4b5e}
+.ceremony-date-panel .event-time small{color:#866154}
+.ceremony-promise .reception{padding:14px;background:#fff8f2a8;border:1px solid #e6cda9;border-radius:9px}
+.ceremony-card .venue-icon{background:#fff4e6}
+.wedding-icon--pin-heart{animation:icon-map-glide 3.7s ease-in-out infinite}
+.wedding-icon--calendar-plus{animation:icon-calendar-nod 4s ease-in-out infinite}
+@media(min-width:761px){
+ .events .single-event .ceremony-card{display:grid;grid-template-columns: .8fr 1.2fr;align-items:center;column-gap:34px;padding:28px 40px 36px}
+ .events .single-event .ceremony-header{grid-column:1/-1;margin:0 0 18px}
+ .events .single-event .ceremony-date-panel{padding:5px 0 14px}
+ .events .single-event .event-content{padding-left:25px;border-left:1px solid #e6c6b8}
+ .events .single-event .ceremony-header h3{font-size:3.15rem}
+ .events .single-event .event-buttons .outline-button{font-size:.83rem}
+ .events .single-event .ceremony-card .venue{margin:6px 0 15px}
+}
+.journey-tour{position:fixed;bottom:78px;left:18px;z-index:59;width:min(352px,calc(100vw - 36px));padding:16px;border:1px solid #c3a074;border-radius:13px;background:linear-gradient(145deg,#fffaf4,#f9e8e9);box-shadow:0 10px 36px #6c3e5340;animation:chat-enter .3s ease both}
+.tour-top{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#9a6a43;font-size:.72rem;font-weight:600;letter-spacing:.035em}
+.tour-top span{display:flex;gap:6px;align-items:center}
+.tour-top button{border:0;background:none;color:#8c5265;padding:4px}
+.journey-tour h3{font-family:var(--heading);font-size:1.75rem;line-height:1.1;margin:7px 0;color:#8d4c61}
+.journey-tour p{font-size:.82rem;line-height:1.5;color:#77525f;margin:5px 0 11px}
+.tour-actions{display:flex;align-items:center;gap:7px;justify-content:flex-end}
+.tour-skip{margin-right:auto;border:0;background:none;color:#856470;font-size:.76rem;padding:7px 0}
+.tour-actions .rose-button,.tour-actions .outline-button{font-size:.76rem;min-height:38px;padding:7px 10px}
+.tour-highlight::before{border-color:#bb9258!important;box-shadow:inset 0 0 18px #dbb47624}
+.chat-marriage-note{display:flex;align-items:center;gap:10px;background:#f8e7e5;border-top:1px solid #e5c3c6;color:#845063;padding:8px 12px;font-size:.73rem;line-height:1.35}
+.chat-marriage-note>svg{color:#a97a42}
+.chat-marriage-note div{display:flex;flex-direction:column;min-width:0;gap:2px}
+.chat-marriage-note strong{font-size:.77rem}
+@media(max-width:760px){
+ :root{--nav-height:62px;--dock-height:73px}
+ .storybook-opening{padding:11px}
+ .storybook-opening .cover-spread{max-width:480px}
+ .storybook-opening .cover-art{aspect-ratio:1.75}
+ .storybook-opening .cover-frame{padding:13px 13px 10px;border-radius:48px 48px 6px 6px}
+ .storybook-opening .cover-names{gap:6px;font-size:clamp(2.8rem,11.7vw,4.3rem)}
+ .storybook-opening .cover-names i{font-size:1.65rem}
+ .storybook-opening .cover-place{font-size:.71rem}
+ .storybook-opening .art-caption{bottom:12px}
+ .cinematic-story .nav nav{gap:clamp(10px,3vw,24px)}
+ .cinematic-story .hero.book-page{padding:30px 22px 72px}
+ .cinematic-story .hero h1{font-size:clamp(3.25rem,12.5vw,5.6rem);gap:7px;flex-wrap:wrap}
+ .cinematic-story .hero h1 i{font-size:1.75rem}
+ .clock-expanded{flex-direction:column;gap:4px;padding:13px 8px 16px}
+ .clock-expanded .ab-mark{width:62px;height:62px}
+ .clock-expanded .ab-letter{font-size:2.25rem}
+ .clock-expanded .clock-body{width:100%}
+ .clock-expanded .clock-title{font-size:.69rem;margin:2px 0 9px}
+ .clock-unit strong{font-size:clamp(1.48rem,5.1vw,2.45rem)}
+ .clock-unit{padding:0 2px;gap:4px}
+ .clock-unit small{font-size:clamp(.43rem,1.7vw,.59rem);letter-spacing:.025em}
+ .clock-compact{min-height:61px;padding:3px 6px;gap:5px;max-width:555px}
+ .clock-compact .ab-mark{width:43px;height:43px}
+ .clock-compact .ab-letter{font-size:1.57rem}
+ .clock-compact .clock-title{font-size:.55rem;letter-spacing:.08em}
+ .clock-compact .clock-unit strong{font-size:clamp(1rem,4.2vw,1.55rem)}
+ .clock-compact .clock-unit small{font-size:clamp(.39rem,1.3vw,.5rem);letter-spacing:0}
+ .clock-compact .clock-unit:not(:last-child)::after{font-size:1rem}
+ .countdown-dock{padding:5px 7px}
+ .hero-verse{margin-top:18px;padding:0 4px}
+ .hero-verse blockquote{font-size:1.5rem}
+ .cinematic-story .story-dates{margin:14px 0 17px}
+ .pencil-art-on .chapter-art{background-size:auto 78%;opacity:.24;background-position:68% 100%;mask-image:linear-gradient(155deg,transparent,#0009 44%,#000 95%)}
+ .journey-tour{bottom:66px;left:9px;width:min(340px,calc(100vw - 18px));padding:12px}
+ .journey-tour h3{font-size:1.5rem}
+ .journey-tour p{font-size:.76rem;margin-bottom:8px}
+ .cinematic-story .family-grid>div:not(.family-heart){padding:12px}
+ .cinematic-story .section-heading::after{right:1%}
+ .ceremony-promise .date-number{font-size:5.75rem}
+}
+@media(max-width:360px){.clock-unit small{font-size:.41rem}.clock-compact .clock-unit small{font-size:.37rem}.clock-compact .ab-mark{width:33px;height:33px}.clock-compact .ab-letter{font-size:1.25rem}.cinematic-story .hero h1{font-size:3rem}.storybook-opening .cover-names{font-size:2.65rem}.clock-title{letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){.ab-heart,.ab-star,.cinematic-clock::before,.clock-sparkle,.cinematic-story .section-heading::after{animation:none!important}.countdown-dock{transition:none}}
+
+@media(min-width:1180px){.journey-tour{width:clamp(230px,19vw,275px);left:12px;padding:13px}.journey-tour h3{font-size:1.6rem}.journey-tour p{font-size:.78rem}}
+@media(max-width:760px){.storybook-opening .cover-art img{object-position:center top}}
+.wish-marriage-line{color:#8b5b65;background:#f9e9e6;border:1px solid #e5c7c2;border-radius:6px;padding:8px 10px;font-size:.73rem;margin:0 0 12px}

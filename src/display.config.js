@@ -2,6 +2,11 @@
 // The opening is always an animated illustration, never a gallery photo.
 export const display = {
   hidePhotos: true,
+  // Hide explicit marriage details throughout the invitation (Ask & Wish is the exception).
+  // The live countdown always progresses through both ceremonies.
+  showMarriageDetails: false,
+  showPencilArt: true,
+  guidedTour: true,
   showOriginalCard: false, // optional, only visible when hidePhotos is false
   heartRain: true,
   bookMode: true,

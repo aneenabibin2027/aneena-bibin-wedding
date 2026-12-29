@@ -22,7 +22,7 @@ test('ceremony date artwork preserves both invitation dates and distinct motifs'
     assert.match(betrothal,/January 2027/);
     assert.match(marriage,/January 2027/);
     const { Icon }=await server.ssrLoadModule('/src/components/Icon.jsx');
-    for(const name of ['map-heart','calendar-heart','calendar-bell','church','reception','heart','phone','mail','chat','up','down','music','send','sparkle']){
+    for(const name of ['pin-heart','calendar-plus','map-heart','calendar-heart','calendar-bell','church','reception','heart','phone','mail','chat','up','down','music','send','sparkle']){
       const rendered=renderToStaticMarkup(createElement(Icon,{name}));
       assert.match(rendered,new RegExp('data-icon="'+name+'"'));
       assert.match(rendered,/<(?:path|circle|rect|g|ellipse)\b/);

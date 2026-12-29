@@ -4,4 +4,5 @@ import App from './App.jsx';
 import './styles.css';
 import './storybook.css';
 import './romance.css';
+import './journey.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
