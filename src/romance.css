@@ -1,0 +1,197 @@
+/* Romance edition: distinct ceremony motifs and shared, accessible motion. */
+:root{
+  --romance-gold:#aa783d;
+  --romance-gold-light:#efcf94;
+  --romance-rose:#b86b83;
+  --icon-surface:#fff7f4;
+}
+
+/* Our special days — a solitaire ring and a chapel window, same palette. */
+.events .events-grid{width:100%;max-width:1000px;gap:clamp(15px,2.5vw,30px);align-items:stretch}
+.events .ceremony-card{
+  position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;
+  min-width:0;max-width:100%;padding:clamp(17px,2.5vw,30px);
+  border:1px solid #d8b990;border-radius:12px;background:linear-gradient(145deg,#fffdf8,#fff5f5);
+  box-shadow:0 13px 32px #9b6c6920;isolation:isolate;
+}
+.ceremony-card::before{content:'';position:absolute;inset:7px;border:1px solid #e8cb9d80;border-radius:7px;pointer-events:none;z-index:-1}
+.ceremony-header{text-align:center;margin:2px 0 6px}
+.ceremony-header h3{font-family:var(--heading);font-weight:600;color:#824552;font-size:clamp(2rem,3.6vw,2.65rem);line-height:1.1;margin:0}
+.event-date-showcase{
+  position:relative;display:grid;place-items:center;min-height:204px;
+  width:100%;margin:2px 0 13px;overflow:hidden;border-radius:7px;
+  background:radial-gradient(ellipse at center,#f8dfe5a8 0,#fdf2ef70 48%,transparent 73%);
+}
+.date-motif{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.date-motif .wedding-icon{--icon-surface:#fff7f4}
+.promise-ring{
+  position:absolute;left:50%;top:18px;width:174px;height:174px;transform:translateX(-50%);
+  border:2px solid #b88b53;border-radius:50%;
+  box-shadow:0 0 0 4px #f6dfb052,inset 0 0 0 3px #fff4da,0 4px 12px #a9754d18;
+  background:radial-gradient(circle,#fffaf7a8 45%,#f9e1e69e 100%);
+}
+.promise-ring.inner-ring{
+  width:162px;height:162px;top:24px;border:1px solid #d8b98c;background:transparent;box-shadow:none;
+}
+.solitaire,.union-rings{
+  position:absolute;top:3px;left:50%;transform:translateX(-50%);color:#a9763e;
+  width:47px;height:43px;display:grid;place-items:center;z-index:3;
+  border-radius:50%;background:radial-gradient(ellipse,#fff9ed 38%,#fff5ee90 63%,transparent 74%);
+}
+.chapel-arch{
+  position:absolute;left:50%;top:22px;transform:translateX(-50%);width:178px;height:170px;
+  border:2px solid #b88b53;border-radius:89px 89px 7px 7px;
+  background:linear-gradient(180deg,#fae1e79e,#fffaf7e5 62%);
+  box-shadow:0 0 0 4px #f6dfb052,inset 0 0 0 3px #fff4da,0 4px 12px #a9754d18;
+}
+.chapel-arch.inner-arch{top:29px;width:164px;height:156px;border:1px solid #d8b98c;background:transparent;box-shadow:none;border-radius:82px 82px 4px 4px}
+.chapel-date .date-motif::before,.chapel-date .date-motif::after{
+  content:'';position:absolute;top:107px;height:67px;width:9px;
+  border:1px solid #d4aa77;border-radius:4px;background:linear-gradient(90deg,#f7dcae99,#fff7de,#f7dcae99)
+}
+.chapel-date .date-motif::before{left:calc(50% - 95px)}
+.chapel-date .date-motif::after{right:calc(50% - 95px)}
+.date-twinkle{position:absolute;color:#b48749;display:grid;place-items:center}
+.date-twinkle.one{top:39px;left:calc(50% - 119px)}
+.date-twinkle.two{top:79px;right:calc(50% - 127px);color:#c38b54}
+.date-twinkle.three{bottom:23px;left:calc(50% - 112px)}
+.date-twinkle .wedding-icon{animation:date-sparkle 3.4s ease-in-out infinite}
+.date-twinkle.two .wedding-icon{animation-delay:-1.2s}
+.date-twinkle.three .wedding-icon{animation-delay:-2.1s}
+.date-heart{position:absolute;color:#d795a7;font-size:14px;line-height:1;animation:date-heart-drift 4s ease-in-out infinite;opacity:.8}
+.date-heart.left-heart{top:104px;left:calc(50% - 121px);--heart-drift:-7px}
+.date-heart.right-heart{bottom:34px;right:calc(50% - 109px);--heart-drift:6px;animation-delay:-1.8s}
+.date-copy,.event-date-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;text-align:center;color:var(--rose-dark);margin-top:14px}
+.date-weekday{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#89585e}
+.date-number{font-family:var(--heading);font-size:5.25rem;font-weight:600;line-height:.88;display:block;margin:5px 0 7px;font-variant-numeric:lining-nums;color:#8f4f64;text-shadow:0 2px 0 #fff9f4}
+.date-month{font-family:var(--heading);font-size:1.2rem;font-weight:600;color:#855b53;white-space:nowrap}
+.ceremony-card.is-visible .event-date-copy{animation:date-unfold .9s cubic-bezier(.18,.7,.25,1) both}
+.ceremony-card.is-visible .date-motif{animation:date-motif-reveal .95s ease both}
+.ceremony-chapel.is-visible .event-date-copy{animation-delay:.12s}
+@keyframes date-unfold{from{opacity:0;transform:translateY(10px) scale(.87)}to{opacity:1;transform:none}}
+@keyframes date-motif-reveal{from{opacity:.2;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes date-sparkle{0%,100%{opacity:.5;transform:scale(.7) rotate(-8deg)}45%{opacity:1;transform:scale(1.22) rotate(12deg)}}
+@keyframes date-heart-drift{0%,100%{opacity:.6;transform:translate(0,3px) scale(.85)}50%{opacity:.95;transform:translate(var(--heart-drift),-6px) scale(1.12)}}
+.ceremony-card .event-content{display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%;max-width:100%;flex:1}
+.ceremony-card .event-time{
+  display:flex;align-items:center;justify-content:center;gap:8px;align-self:center;
+  background:#fae9e9;border:1px solid #e4c7c9;border-radius:30px;padding:6px 13px;
+  color:#82505d;font-size:.92rem;font-weight:600;margin:0 0 4px
+}
+.ceremony-card .event-time small{font-weight:400;font-size:.72rem;color:#937079}
+.ceremony-card .venue{align-items:center;gap:10px;margin:14px 0}
+.venue-icon{width:40px;height:40px;flex:0 0 40px;border:1px solid #dfc4a3;border-radius:50%;background:#fff6ec;color:#a7723d;display:grid;place-items:center}
+.venue-icon .wedding-icon{color:#a7723d}
+.ceremony-card h4{font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.15;color:#70424d}
+.ceremony-card .event-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;width:100%}
+.ceremony-card .outline-button{font-size:.78rem;line-height:1.2;min-height:44px;border-color:#d0ad8a;border-radius:8px;color:#8c5262;background:linear-gradient(145deg,#fffdf8,#fff5f3);padding:8px 10px;gap:6px;white-space:normal}
+.ceremony-card .outline-button:hover{background:linear-gradient(145deg,#fff2de,#f8dfe5)}
+.ceremony-card .outline-button .wedding-icon{color:#ad7847;flex-shrink:0}
+.ceremony-card .reception{position:relative;border-top:1px solid #e6c9c5;padding-top:13px;margin-top:16px}
+.reception-heading{display:flex;align-items:center;gap:10px}
+.ceremony-card .reception .eyebrow{margin:0 0 3px;color:#a26f67}
+.ceremony-card .reception .outline-button{margin:10px 0 0;width:100%}
+
+/* Coherent, low-amplitude icon motion: heart beat, pin bounce, bell swing etc. */
+.wedding-icon{display:inline-block;flex-shrink:0;overflow:visible;transform-origin:center;vertical-align:middle;animation:icon-breathe 5s ease-in-out infinite;will-change:auto}
+.wedding-icon--heart,.wedding-icon--wedding-rings{animation:icon-heartbeat 3.2s ease-in-out infinite}
+.wedding-icon--engagement-ring{animation:icon-ring-glimmer 4s ease-in-out infinite}
+.wedding-icon--map-heart,.wedding-icon--pin{animation:icon-map-glide 3.7s ease-in-out infinite}
+.wedding-icon--calendar-heart,.wedding-icon--calendar-bell{animation:icon-calendar-nod 4s ease-in-out infinite}
+.wedding-icon--music{animation:icon-music-sway 3.1s ease-in-out infinite}
+.wedding-icon--mail,.wedding-icon--send,.wedding-icon--share{animation:icon-letter-float 4.4s ease-in-out infinite}
+.wedding-icon--bell,.wedding-icon--phone{animation:icon-gentle-ring 4.3s ease-in-out infinite}
+.wedding-icon--chat{animation:icon-chat-breathe 3.6s ease-in-out infinite}
+.wedding-icon--up{animation:icon-upward 2.8s ease-in-out infinite}
+.wedding-icon--down{animation:icon-downward 2.8s ease-in-out infinite}
+.wedding-icon--left{animation:icon-leftward 3.4s ease-in-out infinite}
+.wedding-icon--right{animation:icon-rightward 3.4s ease-in-out infinite}
+.wedding-icon--close{animation:icon-breathe 4.8s ease-in-out infinite}
+.wedding-icon .icon-accent{transform-box:fill-box;transform-origin:center;animation:icon-accent-beat 3.2s ease-in-out infinite}
+.wedding-icon .icon-clock-hand{transform-origin:12px 12px;animation:icon-clock-glide 4.5s ease-in-out infinite}
+@keyframes icon-breathe{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.06)}90%{transform:scale(1.015)}}
+@keyframes icon-heartbeat{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.13)}78%{transform:scale(1)}87%{transform:scale(1.08)}}
+@keyframes icon-ring-glimmer{0%,70%,100%{transform:rotate(0) scale(1)}82%{transform:rotate(-7deg) scale(1.08)}91%{transform:rotate(5deg) scale(1.04)}}
+@keyframes icon-map-glide{0%,65%,100%{transform:translateY(0)}78%{transform:translateY(-3px)}88%{transform:translateY(1px)}}
+@keyframes icon-calendar-nod{0%,62%,100%{transform:rotate(0)}72%{transform:rotate(-5deg)}84%{transform:rotate(4deg)}}
+@keyframes icon-music-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes icon-letter-float{0%,63%,100%{transform:none}78%{transform:translate(1px,-2px) rotate(-4deg)}88%{transform:translate(0,1px)}}
+@keyframes icon-gentle-ring{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-6deg)}83%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+@keyframes icon-chat-breathe{0%,66%,100%{transform:scale(1)}78%{transform:scale(1.1) translateY(-1px)}}
+@keyframes icon-upward{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes icon-downward{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes icon-leftward{0%,100%{transform:translateX(0)}50%{transform:translateX(-2px)}}
+@keyframes icon-rightward{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+@keyframes icon-accent-beat{0%,65%,100%{transform:scale(1);opacity:1}79%{transform:scale(1.13);opacity:.82}90%{transform:scale(1.03)}}
+@keyframes icon-clock-glide{0%,65%,100%{transform:rotate(0)}81%{transform:rotate(12deg)}}
+
+/* Romantic button motion, including keyboard focus and touch interaction.
+   Primary actions glow gently; every enabled control has a press transition.
+   A delegated React component adds small nonblocking hearts/sparkles to taps. */
+button,a[href]{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s,box-shadow .25s,filter .25s}
+button:not(:disabled):active,a[href]:active{transform:scale(.96)}
+.rose-button,.outline-button,.chat-launch,.page-control,.icon-button,.love-button,.send-question{--icon-surface:#fff7f4;position:relative;isolation:isolate}
+.rose-button,.chat-launch,.send-question{--icon-surface:#a25b70}
+.rose-button,.chat-launch{background-image:linear-gradient(110deg,transparent 38%,#fff3d725 47%,#fff5ed45 51%,transparent 60%);background-size:245% 100%;animation:romance-button-shine 7s ease-in-out infinite}
+@keyframes romance-button-shine{0%,58%{background-position:135% 0}80%,100%{background-position:-60% 0}}
+.rose-button:not(:disabled):hover,.chat-launch:hover,.outline-button:hover,.page-control:not(:disabled):hover,.icon-button:hover,.love-button:hover,.send-question:not(:disabled):hover{
+  box-shadow:0 5px 16px #98596d28,0 0 0 2px #e8cfa66b;
+  transform:translateY(-2px) scale(1.015)
+}
+.rose-button:not(:disabled):focus-visible,.outline-button:focus-visible,.chat-launch:focus-visible,.page-control:focus-visible,.icon-button:focus-visible,.love-button:focus-visible,.send-question:focus-visible{box-shadow:0 0 0 3px #e9c9a679}
+.rose-button:not(:disabled):active,.outline-button:active,.chat-launch:active,.page-control:not(:disabled):active,.icon-button:active,.love-button:active,.send-question:not(:disabled):active{transform:scale(.96)}
+button:not(:disabled):hover .wedding-icon,a[href]:hover .wedding-icon,button:focus-visible .wedding-icon,a[href]:focus-visible .wedding-icon{filter:drop-shadow(0 0 3px #eab2b47a);animation-duration:1.65s}
+button:disabled,.page-control:disabled,.wish-preview:disabled{animation:none;transform:none}
+.romantic-feedback{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
+.romantic-feedback span{position:absolute;font-size:var(--size);line-height:1;transform:translate(-50%,-50%);opacity:0;animation:romantic-tap-rise .8s ease-out var(--delay) both;text-shadow:0 1px 2px #a45a6735}
+.romantic-feedback .tap-heart{color:#d77f99}
+.romantic-feedback .tap-glimmer{color:#b98b46}
+@keyframes romantic-tap-rise{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:.95;transform:translate(-50%,-90%) scale(1.1)}100%{opacity:0;transform:translate(calc(-50% + var(--drift)),-59px) scale(.8) rotate(-9deg)}}
+
+/* A linear golden reading-progress ribbon: a moving light sweeps along the
+   filled segment while the star/heart follows the actual scroll position. */
+.gold-progress{height:5px;background:#ead8b95c;overflow:visible;box-shadow:0 1px 0 #bf9b6630}
+.gold-progress>.gold-progress-fill{height:100%;position:relative;overflow:hidden;background:linear-gradient(90deg,#a97c40,#e9c98a 48%,#b78b4c);box-shadow:0 0 7px #cba46c80;transition:width .12s linear}
+.gold-progress-glimmer{position:absolute;inset:0 auto 0 0;width:clamp(16px,14%,130px);background:linear-gradient(90deg,transparent,#fff7d4d9 48%,#fffef3 52%,transparent);filter:drop-shadow(0 0 4px #fff4bd);animation:gold-travel 3.8s linear infinite}
+@keyframes gold-travel{0%{left:-18%;opacity:0}12%{opacity:1}87%{opacity:1}100%{left:107%;opacity:0}}
+.gold-progress-sparkle{
+  position:absolute;top:2px;left:clamp(6px,var(--reading-progress),calc(100% - 6px));
+  transform:translate(-50%,-50%);width:17px;height:17px;z-index:1;
+  transition:left .12s linear;filter:drop-shadow(0 0 5px #d8a850)
+}
+.gold-progress-sparkle>span{
+  position:absolute;inset:0;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+  background:radial-gradient(circle,#fffdf0 15%,#f9db8b 45%,#a77b35 100%);animation:gold-star-pulse 1.9s ease-in-out infinite
+}
+.gold-progress-sparkle>i{position:absolute;top:12px;left:50%;font-style:normal;line-height:1;font-size:9px;color:#b58a48;transform:translateX(-50%);animation:gold-heart-pulse 2.2s ease-in-out infinite}
+@keyframes gold-star-pulse{0%,100%{transform:scale(.65);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+@keyframes gold-heart-pulse{0%,100%{transform:translateX(-50%) scale(.85);opacity:.7}50%{transform:translateX(-50%) scale(1.12);opacity:1}}
+.rail-gem{box-shadow:0 0 6px #d7ac6560;transition:top .12s linear}
+.rail-gem::after{content:'♥';position:absolute;left:50%;top:50%;color:#b58a48;font-size:11px;line-height:1;transform:translate(-50%,-50%);animation:rail-heartbeat 2.1s ease-in-out infinite}
+@keyframes rail-heartbeat{0%,100%{transform:translate(-50%,-50%) scale(.8)}50%{transform:translate(-50%,-50%) scale(1.15)}}
+
+@media(max-width:640px){
+  .events .events-grid{grid-template-columns:1fr;gap:21px;max-width:420px}
+  .events .ceremony-card{padding:17px 15px 20px}
+  .ceremony-header h3{font-size:2.15rem}
+  .ceremony-card .event-buttons{gap:6px}
+  .ceremony-card .outline-button{padding:8px 6px;font-size:.74rem;gap:5px}
+  .ceremony-card .outline-button .wedding-icon{width:19px;height:19px}
+  .date-twinkle.one{left:calc(50% - 109px)}
+  .date-twinkle.two{right:calc(50% - 113px)}
+  .date-heart.left-heart{left:calc(50% - 109px)}
+  .date-heart.right-heart{right:calc(50% - 104px)}
+  .gold-progress-sparkle{width:14px;height:14px}
+  .gold-progress-sparkle>i{top:10px;font-size:8px}
+}
+@media(max-width:335px){.ceremony-card .event-buttons{grid-template-columns:1fr}.date-twinkle.one,.date-twinkle.two,.date-twinkle.three,.date-heart{display:none}}
+@media(prefers-reduced-motion:reduce){
+ .wedding-icon,.wedding-icon .icon-accent,.wedding-icon .icon-clock-hand,
+ .date-heart,.date-twinkle .wedding-icon,.ceremony-card .event-date-copy,.ceremony-card .date-motif,
+ .gold-progress-glimmer,.gold-progress-sparkle>span,.gold-progress-sparkle>i,.rail-gem::after,
+ .rose-button,.chat-launch,.romantic-feedback span{animation:none!important}
+ .romantic-feedback,.gold-progress-glimmer{display:none}
+ .gold-progress-fill,.gold-progress-sparkle,.rail-gem{transition:none!important}
+ button,a[href]{transition:none!important}
+}
+.lightbox .lightbox-close{position:absolute}

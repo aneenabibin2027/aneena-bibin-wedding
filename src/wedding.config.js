@@ -9,8 +9,8 @@ export const wedding = {
   groomParents: 'Mrs. Lissy C.K. & Mr. Antony M.P.',
   groomAddress: 'Maliyekkal House, Madayikkonam P.O., Mapranam, Thrissur Dist.',
   sharing: 'Athena Pavin, Antony',
-  phone: '+919562301235',
-  phoneDisplay: '95623 01235',
+  phones: ['+919961927935', '+919562301235'],
+  email: 'aneenabibin2027@gmail.com',
   // Replace mapQuery with an accurate Google Maps shared URL in mapUrl if available.
   events: [
     {
@@ -30,6 +30,5 @@ export const wedding = {
   ],
   music: 'music/wedding-instrumental.mp3',
   audioVolume: 0.35,
-  simulatedLoveStart: 1248,
   galleryInterval: 5300,
 };

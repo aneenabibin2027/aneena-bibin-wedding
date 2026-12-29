@@ -1,0 +1,195 @@
+/* Storybook edition — intentionally separate from the original responsive theme. */
+:root{--book-gold:#bb9252;--book-gold-light:#e9cc98;--book-paper:#fffaf6;--book-ink:#854753}
+.proper-name{white-space:nowrap}
+.capital-letter{display:inline!important;font-family:var(--heading);font-weight:600;font-style:italic;letter-spacing:-.04em;line-height:.9;margin-right:.01em}
+.storybook-opening{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:clamp(20px,5vw,70px);background:radial-gradient(ellipse at 12% 10%,#f6d3dc,transparent 50%),radial-gradient(ellipse at 90% 82%,#f4cbd6,transparent 45%),#fff9f3}
+.storybook-opening::before{content:'';position:absolute;inset:13px;border:1px solid #c39e6795;border-radius:10px;pointer-events:none}
+.cover-spread{display:grid;grid-template-columns:1.15fr .85fr;gap:0;max-width:1090px;width:100%;position:relative;z-index:2;box-shadow:0 25px 80px #74405231;background:#fff9f5;border-radius:13px;overflow:hidden;border:1px solid #c4a37180;animation:book-open .95s cubic-bezier(.2,.7,.2,1) both}
+@keyframes book-open{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
+.cover-art{position:relative;overflow:hidden;min-height:565px;background:#f5d5cf}
+.cover-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% center;animation:art-dance 12s ease-in-out alternate infinite;transform-origin:center}
+@keyframes art-dance{from{transform:scale(1.035) translate(-.5%,0)}to{transform:scale(1.09) translate(.5%,-.7%)}}
+.art-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 20%,#fff8cb62,transparent 35%),linear-gradient(180deg,transparent 70%,#66394b65);animation:art-glow 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes art-glow{to{opacity:.4}}
+.art-border{position:absolute;inset:14px;border:1px solid #fff9dba6;pointer-events:none;border-radius:4px}
+.art-caption{position:absolute;bottom:25px;left:0;right:0;text-align:center;color:#fff9ee;font-family:var(--heading);font-size:1.6rem;font-style:italic;text-shadow:0 2px 12px #492a31}
+.storybook-opening .opening-card{width:100%;background:linear-gradient(150deg,#fffaf7,#fce7e5);padding:21px;border-radius:0;box-shadow:inset 9px 0 20px -15px #6d4745;animation:none;display:flex;align-items:stretch}
+.storybook-opening .cover-frame{min-height:565px;padding:32px 18px 22px;width:100%;border-color:#c8a46f;border-radius:160px 160px 5px 5px}
+.storybook-opening .monogram{margin-bottom:8px}
+.invite-prelude{font:italic 1.2rem var(--heading);color:#91636e;margin-top:6px}
+.storybook-opening .cover-names{font-size:clamp(3.65rem,6vw,5.5rem);line-height:1;gap:0;margin:17px 0 0}
+.storybook-opening .cover-names i{margin:0;font-size:1.9rem;line-height:1}
+.storybook-opening .cover-frame .ornament{margin:13px auto}
+.storybook-opening .cover-place{margin-bottom:18px}
+.storybook-opening .cover-frame .rose-button{background:linear-gradient(135deg,#9e5266,#854452);border-color:#b2767c}
+.heart-rain{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.heart-rain span{position:absolute;left:var(--x);top:-45px;font-size:var(--size);line-height:1;text-shadow:0 1px 4px #9e5b7545;opacity:0;animation:heart-rain var(--duration) linear var(--delay) infinite;will-change:transform,opacity}
+@keyframes heart-rain{0%{opacity:0;transform:translate(0,-30px) rotate(-15deg)}12%{opacity:.8}85%{opacity:.65}100%{opacity:0;transform:translate(var(--drift),calc(100svh + 100px)) rotate(110deg)}}
+
+/* An accessible scrolling book with natural scroll and soft page turns. */
+html.book-reading{scroll-snap-type:y proximity;scroll-padding-top:66px}
+.storybook{background:linear-gradient(90deg,#faf0ec,#fffbf7 15%,#fffbf7 85%,#faf0ec)}
+.storybook .nav{background:#fffaf7fa;z-index:31}
+.book-page{scroll-snap-align:start;scroll-margin-top:0;position:relative}
+.storybook .book-page{display:grid;align-content:center;justify-items:center;min-height:calc(100svh - 66px);padding:clamp(55px,7vw,92px) clamp(27px,8vw,118px);max-width:none;width:100%;margin:0;isolation:isolate;border-top:1px solid #dbc19b6b;box-shadow:inset 0 12px 33px -26px #98665063;perspective:1300px;background:radial-gradient(ellipse at 12% 8%,#f8e6e9,transparent 40%),radial-gradient(ellipse at 96% 92%,#f8e6e9,transparent 42%),#fffaf6}
+.storybook .book-page:nth-child(even){background:radial-gradient(ellipse at 14% 92%,#f6dce2,transparent 47%),radial-gradient(ellipse at 90% 10%,#f9e4e6,transparent 50%),#fff7f4}
+.storybook .book-page::before{content:'';position:absolute;inset:17px 24px;border:1px solid #c6a06b72;pointer-events:none;z-index:-1}
+.storybook .book-page::after{content:'✧';color:#bd9762;font-size:1.15rem;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#fff8f4;padding:0 .75rem;line-height:1}
+.storybook .page-paper{width:100%;max-width:1100px}
+.storybook .book-page.will-reveal{opacity:1;transform:none;transition:none}
+.storybook .book-page.will-reveal .page-paper{transform:translateY(32px) rotateX(-9deg) scale(.985);opacity:.2;transform-origin:50% 0;transition:opacity .75s ease,transform .9s cubic-bezier(.18,.75,.22,1)}
+.storybook .book-page.will-reveal.is-visible .page-paper{transform:none;opacity:1}
+.storybook .hero.book-page{grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,5vw,65px)}
+.storybook .hero-centered{grid-template-columns:1fr!important;min-height:calc(100svh - 66px);background:radial-gradient(ellipse at 50% 42%,#f9dce3,#fffaf6 60%)}
+.hero-centered .hero-content{max-width:650px;position:relative;padding:22px 18px!important}
+.hero-centered .hero-content::before,.hero-centered .hero-content::after{content:'✧';color:#bf9962;position:absolute;font-size:2.6rem;pointer-events:none}
+.hero-centered .hero-content::before{top:12px;left:6px}.hero-centered .hero-content::after{bottom:12px;right:6px}
+.storybook .hero h1{font-size:clamp(4.65rem,9.5vw,8rem);margin:22px 0 0}
+.storybook .hero h1 i{font-size:2.9rem;line-height:.9}
+.story-dates{display:flex;align-items:stretch;justify-content:center;gap:22px;margin:20px 0 24px}
+.story-dates>div{display:flex;flex-direction:column;align-items:center;min-width:120px;padding:8px 14px;border:1px solid #d9b88a;background:#fffaf7c9;border-radius:58px 58px 5px 5px;color:#864d60}
+.story-dates strong{font-family:var(--heading);font-size:3rem;font-weight:500;line-height:1}
+.story-dates span{font-size:.83rem;margin-top:5px}
+.story-dates small{font-size:.69rem;text-transform:uppercase;letter-spacing:.12em;margin-top:5px;color:#80646a}
+.storybook .scripture{padding-top:65px;padding-bottom:65px;text-align:center}
+.scripture-paper{max-width:900px!important;padding:35px 10px}
+.scripture-cross{font-family:Georgia,serif;font-size:3.5rem;color:var(--book-gold);line-height:1;margin-bottom:25px}
+.storybook .scripture blockquote{font-size:clamp(2rem,4.8vw,4rem);line-height:1.23;max-width:900px;color:#824b58;margin:20px auto 23px}
+.storybook .scripture cite{font-weight:600;font-size:1rem;letter-spacing:.16em}
+.storybook .family .page-paper{max-width:960px}
+.storybook .event-card{border-color:#dfc6bd;box-shadow:0 12px 28px #8f58660a}
+.storybook .section-heading h2{font-size:clamp(2.8rem,6vw,4.25rem)}
+.storybook .closing .closing-names{font-size:clamp(3.25rem,7vw,5.9rem)}
+.storybook .closing .page-paper{max-width:820px}
+.storybook .closing-names .proper-name{display:inline-block}
+.contact-links{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.contact-links .outline-button{margin:0;overflow-wrap:anywhere;max-width:100%}
+.storybook .closing-actions{margin-top:6px}
+
+/* Progress and controls remain pinned to the viewport and never sit in a transformed section. */
+.gold-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:70;background:#e7d1ad5e;pointer-events:none}
+.gold-progress>div{height:100%;background:linear-gradient(90deg,#a97b3d,#f3d38b,#b38a48);box-shadow:0 0 8px #bc904b75;transition:width .1s linear}
+.book-rail{position:fixed;top:83px;bottom:95px;right:9px;width:3px;background:#e0c6a154;z-index:30;border-radius:3px;pointer-events:none}
+.rail-fill{position:absolute;top:0;left:0;width:100%;background:linear-gradient(#e9ca85,#af803c);border-radius:3px;transition:height .1s linear}
+.rail-gem{position:absolute;left:50%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:#b68d47;border:2px solid #fff2d7;box-shadow:0 0 4px #b48b43}
+.book-controls{position:fixed;left:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:6px}
+.chapter-indicator{display:flex;flex-direction:column;padding:7px 12px;max-width:154px;border-radius:7px;background:#fffcf8f0;border:1px solid #ddc298;color:#84595c;box-shadow:0 4px 14px #5330340c;line-height:1.4}
+.chapter-indicator strong{font-size:.72rem;letter-spacing:.05em;color:#98723c}
+.chapter-indicator span{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-control,.chat-launch{border:1px solid #cfaa71;color:#966638;background:#fff9f4;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 5px 20px #6e3e3720;transition:background .2s,transform .2s;flex-shrink:0;height:46px}
+.page-control{width:46px;border-radius:50%;padding:0}
+.page-control:hover,.chat-launch:hover{background:#f6e2d8;transform:translateY(-2px)}
+.page-control:disabled{opacity:.45;cursor:default;transform:none}
+.next-page.bounce svg{animation:page-bounce 1.65s ease-in-out infinite}
+@keyframes page-bounce{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.guest-controls{position:fixed;bottom:16px;right:18px;z-index:55;display:flex;gap:9px;align-items:center}
+.music-toggle{color:#98556a;border-color:#d6aeb5}
+.music-toggle.is-playing svg{animation:note-shake 2.7s ease-in-out infinite}
+@keyframes note-shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.chat-launch{padding:0 15px;background:#915164;color:white;border-color:#ab7a6c;border-radius:28px;font-size:.8rem;font-weight:600}
+.chat-launch:hover{background:#804253}
+.audio-notice{bottom:75px;z-index:56}
+.storybook .floating-hearts{z-index:1}
+.storybook .love-content{position:relative;z-index:2}
+.love-button{min-height:72px;padding:15px 27px;gap:12px}
+.love-button strong{font-size:clamp(1.4rem,4vw,2.05rem);font-family:'Manrope',sans-serif;font-variant-numeric:tabular-nums;line-height:1}
+.love-button svg{animation:love-pulse 1.3s ease-in-out infinite}
+@keyframes love-pulse{0%,100%{transform:scale(1)}45%{transform:scale(1.15)}}
+
+/* Wedding-only guest chatbot and Gmail wish composer. */
+.wedding-chat{position:fixed;right:18px;bottom:76px;width:min(390px,calc(100vw - 36px));max-height:min(650px,calc(100svh - 91px));height:590px;z-index:65;background:#fffaf7;border:1px solid #d7b8ad;border-radius:16px;box-shadow:0 16px 55px #56303e40;display:flex;flex-direction:column;overflow:hidden;animation:chat-enter .25s ease both}
+@keyframes chat-enter{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.chat-header{display:flex;align-items:center;gap:11px;padding:15px;background:linear-gradient(120deg,#a35b72,#8b475b);color:#fff9f6}
+.chat-avatar{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#fffaf321;color:#fff1d3;border:1px solid #fff1d33b}
+.chat-header h2{font-family:'Manrope',sans-serif;font-weight:600;font-size:1rem;line-height:1.3}
+.chat-header p{font-size:.76rem;color:#ffe8e9;line-height:1.3}
+.chat-close{margin-left:auto;color:#fff;background:transparent;border:0;padding:8px;display:grid;place-items:center}
+.chat-tabs{display:flex;border-bottom:1px solid #e6cbd0}
+.chat-tabs button{flex:1;border:0;background:transparent;color:#8a6470;font-size:.82rem;font-weight:600;padding:13px 6px;border-bottom:2px solid transparent}
+.chat-tabs button[aria-selected=true]{color:#8d425b;border-bottom-color:#b98951;background:#f8e6e6}
+.chat-history{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:11px;padding:15px;overscroll-behavior:contain;background:linear-gradient(150deg,#fffaf5,#fdf2f1)}
+.chat-bubble{max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.55;padding:10px 12px;border-radius:12px}
+.chat-bubble.bot{align-self:flex-start;background:#fff8f4;border:1px solid #e9d2d0;color:#61454c;border-bottom-left-radius:2px}
+.chat-bubble.user{align-self:flex-end;background:#efd5db;color:#693e4d;border-bottom-right-radius:2px}
+.chat-quick{display:flex;gap:5px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid #ead9d6}
+.chat-quick button,.wish-templates button{background:#fffaf7;border:1px solid #d9b1ba;color:#8d4e60;font-size:.72rem;border-radius:16px;padding:6px 10px;line-height:1.25}
+.chat-quick button:hover,.wish-templates button:hover{background:#f4dce0}
+.chat-form{display:flex;padding:9px 12px 4px;gap:7px}
+.chat-form input,.wish-pane input,.wish-pane textarea{font:inherit;font-size:16px;color:#573e44;border:1px solid #dfc6c7;border-radius:7px;padding:10px;background:#fff;min-width:0;outline:none}
+.chat-form input{flex:1}
+.chat-form input:focus,.wish-pane input:focus,.wish-pane textarea:focus{border-color:#b57b8b;box-shadow:0 0 0 2px #f3d7df}
+.send-question{border:0;background:#985469;color:white;border-radius:8px;width:43px;display:grid;place-items:center}
+.send-question:disabled,.wish-preview:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.chat-footnote{font-size:.67rem;color:#8d7379;text-align:center;padding:3px 10px 9px}
+.wish-pane{flex:1;min-height:0;overflow-y:auto;padding:14px;overscroll-behavior:contain}
+.wish-intro{font-size:.86rem;line-height:1.5;margin:0 0 11px}
+.wish-pane form{display:flex;flex-direction:column;gap:8px}
+.wish-pane label{font-size:.8rem;font-weight:600;color:#8a4d60}
+.wish-pane textarea{resize:vertical;min-height:90px}
+.wish-templates{display:flex;gap:6px}
+.wish-preview{width:100%}
+.wish-email{margin-top:13px;padding:12px;border:1px solid #e5cbd0;border-radius:8px;background:#fff9f5}
+.wish-email p{font-size:.78rem;overflow-wrap:anywhere;line-height:1.5}
+.wish-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55;padding:10px;margin:9px 0;background:#f8e7e8;border-radius:5px}
+.wish-email .rose-button,.wish-email .outline-button{width:100%;margin-bottom:7px;font-size:.8rem}
+.wish-email .helper{font-size:.72rem}
+@media(max-width:850px){
+ .cover-spread{max-width:650px;grid-template-columns:1fr}
+ .cover-art{min-height:0;aspect-ratio:1.6}
+ .storybook-opening .opening-card{padding:12px;box-shadow:inset 0 10px 20px -17px #6d4745}
+ .storybook-opening .cover-frame{min-height:0;padding:19px 19px 18px;border-radius:105px 105px 5px 5px}
+ .storybook-opening .cover-names{font-size:4.2rem;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 0;line-height:.9}
+ .storybook-opening .cover-names i{font-size:1.6rem}.storybook-opening .monogram{font-size:1.75rem;margin:0 0 5px}
+ .storybook-opening .cover-place{margin-bottom:13px}.art-caption{bottom:20px;font-size:1.45rem}
+}
+@media(max-width:640px){
+ html.book-reading{scroll-padding-top:62px}
+ .storybook-opening{padding:16px 14px;min-height:100svh}
+ .storybook-opening::before{inset:5px}
+ .cover-spread{max-width:450px}
+ .cover-art{aspect-ratio:1.65}
+ .storybook-opening .opening-card{padding:8px}
+ .storybook-opening .cover-frame{padding:15px 10px 13px;border-radius:85px 85px 4px 4px}
+ .storybook-opening .cover-names{font-size:clamp(2.85rem,12vw,4.3rem);gap:4px}
+ .storybook-opening .cover-names i{font-size:1.45rem}
+ .storybook-opening .cover-date{font-size:1.43rem}
+ .storybook-opening .cover-frame .ornament{margin:10px auto}
+ .art-caption{font-size:1.15rem;bottom:13px}.art-border{inset:8px}
+ .invite-prelude{font-size:1rem}
+ .storybook .book-page{min-height:calc(100svh - 62px);padding:49px 22px 78px}
+ .storybook .book-page::before{inset:9px 11px}
+ .storybook .book-page::after{bottom:4px;font-size:1rem}
+ .storybook .hero.book-page{grid-template-columns:1fr;gap:18px}
+ .storybook .hero h1{font-size:clamp(4.45rem,17vw,6.2rem);margin-top:14px}
+ .storybook .hero h1 i{font-size:2rem}
+ .hero-centered .hero-content{padding:12px 0!important}
+ .hero-centered .hero-content::before,.hero-centered .hero-content::after{font-size:1.8rem}
+ .story-dates{gap:10px;margin:15px 0 20px}
+ .story-dates>div{min-width:100px;padding:8px 9px}
+ .story-dates strong{font-size:2.8rem}
+ .story-dates span{font-size:.73rem}
+ .story-dates small{font-size:.63rem}
+ .scripture-paper{padding:25px 0}
+ .scripture-cross{font-size:3rem;margin-bottom:12px}
+ .storybook .scripture blockquote{font-size:clamp(2.1rem,7.1vw,3.2rem)}
+ .storybook .section-heading h2{font-size:clamp(2.3rem,8.5vw,3.5rem)}
+ .storybook .closing .closing-names{font-size:clamp(3.1rem,11vw,4.6rem)}
+ .book-controls{bottom:max(10px,env(safe-area-inset-bottom));left:8px;gap:4px}
+ .chapter-indicator{padding:6px 7px;max-width:90px;min-width:40px}
+ .chapter-indicator span{display:none}
+ .page-control{height:41px;width:41px}
+ .guest-controls{bottom:max(10px,env(safe-area-inset-bottom));right:9px;gap:5px}
+ .chat-launch{height:41px;padding:0 11px;font-size:.72rem;gap:5px}
+ .chat-launch svg{width:19px}
+ .book-rail{right:3px;top:75px;bottom:83px;width:2px}
+ .rail-gem{width:7px;height:7px;border-width:1px}
+ .wedding-chat{bottom:64px;right:7px;width:calc(100vw - 14px);height:min(590px,calc(100svh - 74px));max-height:calc(100svh - 74px)}
+ .audio-notice{bottom:64px;right:7px}
+ .storybook footer{padding:20px 20px 85px}
+ .love-button{min-height:64px;padding:14px 19px}
+}
+@media(max-width:360px){.chat-launch span{display:none}.chat-launch{width:41px;padding:0;border-radius:50%}.storybook .nav nav{gap:9px}.storybook .nav{padding:0 8px}.chapter-indicator{padding:5px}.storybook-opening .cover-names{font-size:2.8rem}}
+@media(max-height:680px) and (max-width:850px){.cover-art{aspect-ratio:1.9}.storybook-opening .cover-names{font-size:3.4rem}.storybook-opening .cover-frame .helper{margin-top:5px}.storybook-opening .cover-frame .rose-button{min-height:41px}}
+@media(prefers-reduced-motion:reduce){html.book-reading{scroll-snap-type:none}.heart-rain,.art-glow{display:none}.storybook .book-page.will-reveal .page-paper{opacity:1;transform:none;transition:none}.gold-progress>div,.rail-fill,.rail-gem{transition:none}}
+
+.hero-centered{grid-template-columns:1fr!important;justify-items:center}
