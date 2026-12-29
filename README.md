@@ -1,8 +1,8 @@
-# Aneena & Bibin — Wedding Invitation
+# Aneena & Bibin — Wedding Invitation, Storybook Romance Edition (v2.1)
 
-A complete static React 19 + Vite wedding invitation in blush pink and creamy ivory. It works without a backend, external font CDN, paid APIs, or API keys. The entire project is ready to commit to GitHub.
+React 19 + Vite, optimized for static hosting on GitHub Pages. No backend, paid API, AI service or external font CDN is needed for the normal site. The shared guest-reaction feature has an optional separate backend.
 
-## Run locally
+## Local development
 
 Use Node.js 22 LTS or newer.
 
@@ -11,22 +11,67 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Open the invitation to start the background music. Most browsers require an initial tap or click before allowing audio; this is intentional.
+Open the URL printed by Vite. The guest's **Open invitation** click starts the original instrumental music; browsers generally require this first gesture.
 
-## Edit wedding details
+## Display configuration
 
-All main event details are in `src/wedding.config.js`. The actual invitation card is stored in `public/original-invitation.webp`.
+Open **`src/display.config.js`**.
 
-- Betrothal: Saturday, 9 January 2027, 11:00 AM IST, St. Antony's Forane Church.
-- Betrothal reception: St. Joseph's Church Parish Hall, Avinissery.
-- Marriage: Sunday, 17 January 2027, 12:05 PM IST, Holy Cross Shrine Church, Mapranam.
-- Countdown automatically switches at each ceremony's scheduled **start time**. After marriage, the counter counts calendar years, months, days, hours, minutes and seconds indefinitely.
-- Google Maps buttons currently use venue-name searches; replace `mapUrl` and `receptionMapUrl` with the exact verified venue share links when you have them. Confirm all three locations before publishing, especially St. Antony's Forane Church.
-- Calendar reminders export an .ics file with a 60-minute reminder. Import/save that event into your preferred calendar and allow its notifications. The card did not specify end times; the calendar files use a configurable two-hour duration by default.
+```js
+export const display = {
+  hidePhotos: true,
+  showOriginalCard: false,
+  heartRain: true,
+  bookMode: true,
+  loveStartAt: '2026-12-29T21:07:00+05:30',
+  loveApiUrl: '',
+  loveSyncInterval: 8000,
+};
+```
 
-## Add real photographs
+- `hidePhotos: true` (default): no folder photographs, no hero photograph, no Memories chapter/navigation or original-card viewer inside the invitation. The cover illustration is a separate artwork, not a photo.
+- `hidePhotos: false`: restores the hero and four photo galleries. Set `showOriginalCard: true` if you also want to restore the original-card viewer.
+- `heartRain: true`: pink/white falling hearts over the animated cover art.
+- `bookMode: true`: a scrolling storybook with page-sized chapters, subtle perspective turns, gold progress at the top and right, next-page and back-to-top buttons. Scrolling remains natural; tall chapters can scroll on small screens.
+- `loveStartAt`: fixed time used for the decorative one-heart-per-second counter. Keep it unchanged after public launch.
+- `loveApiUrl`: leave empty for the static website, or configure the optional shared guest-reaction API described below.
 
-Each folder is an independent photo carousel:
+Photo hiding is a UI setting, not an access restriction. Do not commit private images or the original card to a public repository unless you intend to publish them.
+
+## Wedding details
+
+Edit `src/wedding.config.js` to change event dates, contact details, venue names and music.
+
+- Betrothal — Saturday, 9 January 2027, 11:00 AM IST, St. Antony's Forane Church.
+- Betrothal reception — St. Joseph's Church Parish Hall, Avinissery.
+- Marriage — Sunday, 17 January 2027, 12:05 PM IST, Holy Cross Shrine Church, Mapranam.
+- Contacts: 9961927935, 9562301235 (the first phone number was provided twice, so it is displayed once).
+- Email: aneenabibin2027@gmail.com.
+
+The countdown switches at the scheduled start time of each ceremony. After marriage it measures calendar years, months, days, hours, minutes and seconds indefinitely. The .ics calendar files contain a 60-minute reminder; import/save into the guest's chosen calendar. As the card does not specify event end times, the default calendar duration is two hours, configurable by changing event `end`.
+
+Google Maps buttons use venue-name searches by default. Before publishing, verify the three venue locations and set `mapUrl` / `receptionMapUrl` to the exact Google Maps share URLs, especially for St. Antony's Forane Church.
+
+## Wedding-only chatbot and wishes
+
+The floating **Ask & wish** button opens the wedding assistant.
+
+- The FAQ uses a deterministic, invitation-only answer module (`src/assistant.js`). It answers supported questions from `wedding.config.js`, and declines unsupported requests. It is not a general-purpose LLM, so unusual or misspelled wording may need rephrasing.
+- Visitors can select Send a wish, enter their name and a personal message, choose a template if desired, and preview the whole email.
+- Open in Gmail builds a compose link with the recipient, subject and message filled in. The visitor signs in to their own Gmail if needed, checks the draft, and presses Send in Gmail. An ordinary email-app fallback is available.
+- The site does not intercept passwords, store wishes on a server, or send email automatically. Gmail itself handles authentication and sending.
+
+## Love counter
+
+The displayed total is the number of seconds elapsed since the configured launch time plus guest tap counts. The automatic component is deliberately decorative, not verified human reactions. It stays consistent across reloads and keeps advancing even if the invitation is closed.
+
+When `loveApiUrl` is empty, guest taps persist on that visitor's browser only via localStorage. Browsers on different devices do **not** share their tap counts. This is the default, immediately deployable GitHub Pages mode.
+
+To aggregate taps from all guests, deploy the optional Cloudflare Worker + D1 service in `shared-reactions/` and set the returned Worker URL in the display config. It uses anonymous tap IDs, retries are idempotent, pending guest taps are queued locally while offline, and visitors poll the shared total. See **`shared-reactions/README.md`**. The backend is included in source but not deployed or connected to an account by default.
+
+## Add real photographs later
+
+When `hidePhotos` is false, these are independent auto-sliding galleries:
 
 ```
 src/assets/photos/
@@ -36,20 +81,17 @@ src/assets/photos/
 └── post-wedding/
 ```
 
-1. Copy JPG, JPEG, PNG, WEBP, AVIF or GIF images into the relevant folder.
-2. Delete the `sample-*.webp` files when replacing demo photos. They are synthetic illustrative photos, not photographs of Aneena and Bibin. The post-wedding demo reuses some sample images.
-3. Name your photos in order (e.g. `01.jpg`, `02.jpg`, `03.jpg`).
-4. Run the build or push to GitHub again. Vite automatically discovers images from the folders. No gallery code or list needs editing. The first non-sample save-the-date image becomes the cover/hero photo automatically.
+Copy your JPG, JPEG, PNG, WEBP, AVIF or GIF images into the appropriate folder, delete `sample-*.webp`, name files in desired order (01.jpg, 02.jpg, etc.), and rebuild. Vite automatically discovers them. The first non-sample save-the-date image becomes the hero automatically. Default placeholders are synthetic illustrative photographs rather than real photos of Aneena & Bibin.
 
-Galleries support auto-scroll, swipe, individual photo navigation, pause/resume and fullscreen viewing. If you leave a folder empty, it shows a "Memories coming soon" placeholder.
+The opening illustration is separate: `src/assets/art/wedding-illustration.webp`. Its gentle pan/zoom and animated heart rain use CSS, not an animated video. It is always used on the opening screen.
 
-## Customize music
+## Music and style
 
-The included MP3 in `public/music/wedding-instrumental.mp3` is an original generated 38-second romantic instrumental, lightly faded for repeat playback. Replace it with your own authorized audio and edit the `music` property of `src/wedding.config.js` if the filename changes. Adjust `audioVolume` between 0 and 1. The floating music control allows guests to mute or play.
+The original 38-second instrumental is retained in `public/music/wedding-instrumental.mp3`. Adjust `audioVolume` or replace it with your own authorized recording. Guests can play/pause music at any time.
 
-The Instagram-inspired love effect is a decorative simulation. It auto-increases while the page is visible and stores the visitor's own taps locally; it is not a real global count. No analytics or visitor tracking are present.
+The original theme is in `src/styles.css`; storybook, progress and chatbot styling are in `src/storybook.css`. The romance refinement is in `src/romance.css`: the betrothal date uses a solitaire ring frame, the marriage date uses a chapel arch with a pair of wedding rings, and both preserve the same blush/ivory/gold palette. A shared animated icon system and delegated `RomanticFeedback.jsx` provide gentle motion plus heart/sparkle feedback for mouse, touch, and keyboard activation of buttons and links. The top gold progress bar has a traveling glimmer and a sparkle following the actual reading position. Reduced-motion preferences disable nonessential animations.
 
-## Test and build
+## Tests and deployment
 
 ```bash
 npm test
@@ -57,49 +99,54 @@ npm run build
 npm run preview
 ```
 
-The tests cover IST event timing, three countdown phases, calendar-correct duration counting, long-term anniversaries, Google Maps URLs and .ics alarm timestamps.
+The tests cover event timing, calendar alarm timestamps, long-term anniversaries, default photo visibility, contact data, count calculations, FAQ scope, email compose links and the shared API's deduplication/CORS logic (using an in-memory database substitute), and server-rendered date themes & animated icon markup.
 
-## Deploy with GitHub Pages
+For GitHub Pages, extract this project into your repository root, retain the hidden `.github/workflows/deploy.yml`, push to `main`, then open repository **Settings → Pages → Build and deployment → GitHub Actions**. Run the included workflow from the Actions tab, or push a commit. Vite's relative base supports repository URLs.
 
-1. Create your own repository and extract this project's contents into its root.
-2. Commit and push to the main branch. Include the hidden `.github/workflows/deploy.yml` file.
-3. In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions** as its source.
-4. Run the "Deploy wedding invitation to GitHub Pages" workflow from the Actions tab, or push another commit to main.
-5. GitHub Pages displays the published website URL after a successful deployment. The relative Vite base works at a repository path such as `https://USERNAME.github.io/REPOSITORY/`.
-
-Example Git commands after creating your repository:
+For an existing repository, copy the updated project files to its root (preserving .git), then:
 ```bash
-git init
+npm ci
+npm test
 git add .
-git commit -m "Create wedding invitation website"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
+git commit -m "Refine ceremony cards and romantic animations"
+git push
 ```
 
-**Privacy:** GitHub Pages can make the invitation, including the family addresses, phone number, photographs and original card, publicly accessible. Review these details and remove anything that should remain private before publishing. No website has been published automatically.
+Review the personal phone numbers, email, addresses, photos and card before publishing. The project has not been publicly deployed.
 
-## Project structure
+## Source structure
 
 ```
 src/
-├── App.jsx
-├── main.jsx
-├── styles.css
-├── wedding.config.js
-├── time.js
-├── photos.js
-├── assets/photos/
-└── components/
-    ├── Gallery.jsx
-    └── Icon.jsx
+  App.jsx
+  main.jsx
+  wedding.config.js
+  display.config.js
+  assistant.js
+  loveCount.js
+  time.js
+  photos.js
+  styles.css
+  storybook.css
+  romance.css
+  components/
+    WeddingChat.jsx
+    Love.jsx
+    Gallery.jsx
+    Icon.jsx
+    EventDate.jsx
+    RomanticFeedback.jsx
+  assets/
+    art/wedding-illustration.webp
+    photos/
 public/
-├── original-invitation.webp
-├── favicon.svg
-└── music/
-tests/time.test.js
+  original-invitation.webp
+  music/wedding-instrumental.mp3
+shared-reactions/
+  worker.js
+  schema.sql
+  wrangler.toml.example
+  README.md
+tests/
 .github/workflows/deploy.yml
-vite.config.js
-package.json
-package-lock.json
 ```
