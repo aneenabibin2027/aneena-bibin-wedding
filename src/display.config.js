@@ -9,6 +9,7 @@ export const display = {
   guidedTour: true,
   showOriginalCard: false, // optional, only visible when hidePhotos is false
   heartRain: true,
+  tapHeartRipples: true, // decorative waves + heart on non-interactive taps
   bookMode: true,
   // This fixed date keeps the animated love counter increasing even while no one is on the site.
   // Change once before launch if you prefer a different starting point; do not reset on redeploy.

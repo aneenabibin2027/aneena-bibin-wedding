@@ -1,4 +1,4 @@
-# Aneena & Bibin — Wedding Invitation, Storybook Cinematic Edition (v3.0)
+# Aneena & Bibin — Wedding Invitation, Storybook Cinematic Edition (v3.1)
 
 React 19 + Vite, optimized for static hosting on GitHub Pages. No backend, paid API, AI service or external font CDN is needed for the normal site. The shared guest-reaction feature has an optional separate backend.
 
@@ -25,6 +25,7 @@ export const display = {
   guidedTour: true,
   showOriginalCard: false,
   heartRain: true,
+  tapHeartRipples: true,
   bookMode: true,
   loveStartAt: '2026-12-29T21:07:00+05:30',
   loveApiUrl: '',
@@ -38,6 +39,7 @@ export const display = {
 - `showPencilArt: true`: six chapter-specific pencil-art watermark illustrations independent of gallery visibility.
 - `guidedTour: true`: a skippable first-opening tour through visible chapters, with next/back navigation. Session storage remembers completion; use Tour in the navigation to restart.
 - `heartRain: true`: pink/white falling hearts over the animated cover art.
+- `tapHeartRipples: true`: taps or mouse clicks on non-interactive areas of the cover and all invitation chapters create three expanding rose/gold waves with a beating heart in their center. Buttons/links retain their original particles, form fields are excluded, and background ripples do not increase the love counter. Set false to disable only the background effect. Reduced-motion preferences are respected.
 - `bookMode: true`: a scrolling storybook with page-sized chapters, subtle perspective turns, gold progress at the top and right, next-page and back-to-top buttons. Scrolling remains natural; tall chapters can scroll on small screens.
 - `loveStartAt`: fixed time used for the decorative one-heart-per-second counter. Keep it unchanged after public launch.
 - `loveApiUrl`: leave empty for the static website, or configure the optional shared guest-reaction API described below.

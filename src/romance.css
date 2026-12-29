@@ -143,10 +143,20 @@ button:not(:disabled):active,a[href]:active{transform:scale(.96)}
 button:not(:disabled):hover .wedding-icon,a[href]:hover .wedding-icon,button:focus-visible .wedding-icon,a[href]:focus-visible .wedding-icon{filter:drop-shadow(0 0 3px #eab2b47a);animation-duration:1.65s}
 button:disabled,.page-control:disabled,.wish-preview:disabled{animation:none;transform:none}
 .romantic-feedback{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
-.romantic-feedback span{position:absolute;font-size:var(--size);line-height:1;transform:translate(-50%,-50%);opacity:0;animation:romantic-tap-rise .8s ease-out var(--delay) both;text-shadow:0 1px 2px #a45a6735}
+.romantic-feedback > .tap-heart,.romantic-feedback > .tap-glimmer{position:absolute;font-size:var(--size);line-height:1;transform:translate(-50%,-50%);opacity:0;animation:romantic-tap-rise .8s ease-out var(--delay) both;text-shadow:0 1px 2px #a45a6735}
 .romantic-feedback .tap-heart{color:#d77f99}
 .romantic-feedback .tap-glimmer{color:#b98b46}
 @keyframes romantic-tap-rise{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:.95;transform:translate(-50%,-90%) scale(1.1)}100%{opacity:0;transform:translate(calc(-50% + var(--drift)),-59px) scale(.8) rotate(-9deg)}}
+/* Empty-space touches: concentric rose/gold waves with a stationary heart.
+   The fixed, pointer-transparent layer never intercepts taps or scrolling. */
+.heart-ripple{position:absolute;width:clamp(122px,20vw,182px);height:clamp(122px,20vw,182px);transform:translate(-50%,-50%);pointer-events:none;isolation:isolate}
+.heart-ripple-wave{position:absolute;inset:0;border:1.7px solid #d68aa4;border-radius:50%;opacity:0;transform:scale(.08);box-shadow:0 0 9px #e7c5a67a,inset 0 0 6px #fffaf1b0;animation:heart-wave-spread .86s cubic-bezier(.11,.49,.25,1) both}
+.heart-ripple-wave.wave-two{border-color:#c89b57;animation-delay:.13s}
+.heart-ripple-wave.wave-three{border-color:#e4a8ba;animation-delay:.26s}
+.heart-ripple-center{position:absolute;top:50%;left:50%;font:normal 27px/1 Georgia,serif;color:#c46688;text-shadow:0 0 2px #fffdf9,0 1px 6px #b87988a3,0 0 14px #fff7e6;opacity:0;transform:translate(-50%,-50%) scale(.5);animation:heart-ripple-beat 1.06s ease-out both}
+@keyframes heart-wave-spread{0%{opacity:0;transform:scale(.08);border-width:2.5px}15%{opacity:.82}48%{opacity:.6}100%{opacity:0;transform:scale(1.12);border-width:1px}}
+@keyframes heart-ripple-beat{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}19%{opacity:1;transform:translate(-50%,-50%) scale(1.22)}37%{opacity:1;transform:translate(-50%,-50%) scale(.92)}56%{opacity:.95;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-50%) scale(.84)}}
+
 
 /* A linear golden reading-progress ribbon: a moving light sweeps along the
    filled segment while the star/heart follows the actual scroll position. */
@@ -189,7 +199,7 @@ button:disabled,.page-control:disabled,.wish-preview:disabled{animation:none;tra
  .wedding-icon,.wedding-icon .icon-accent,.wedding-icon .icon-clock-hand,
  .date-heart,.date-twinkle .wedding-icon,.ceremony-card .event-date-copy,.ceremony-card .date-motif,
  .gold-progress-glimmer,.gold-progress-sparkle>span,.gold-progress-sparkle>i,.rail-gem::after,
- .rose-button,.chat-launch,.romantic-feedback span{animation:none!important}
+ .rose-button,.chat-launch,.romantic-feedback span,.heart-ripple-wave,.heart-ripple-center{animation:none!important}
  .romantic-feedback,.gold-progress-glimmer{display:none}
  .gold-progress-fill,.gold-progress-sparkle,.rail-gem{transition:none!important}
  button,a[href]{transition:none!important}
